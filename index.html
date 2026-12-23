@@ -495,6 +495,7 @@
         <!-- Admin Sub-Tabs -->
         <div class="flex items-center gap-2 sm:gap-5 border-b border-cream-200 overflow-x-auto no-scrollbar mb-6">
           <button type="button" data-admin-tab="overview" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap subtab-active">نظرة عامة</button>
+          <button type="button" data-admin-tab="today" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">النهاردة</button>
           <button type="button" data-admin-tab="bookings" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">حجوزات الكورسات (<span id="badge-bookings-count">0</span>)</button>
           <button type="button" data-admin-tab="orders" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">طلبات التفصيل والقياسات (<span id="badge-orders-count">0</span>)</button>
           <button type="button" data-admin-tab="groups" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">جدول المجموعات</button>
@@ -519,6 +520,12 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Admin Tab: Today / tomorrow sessions -->
+        <div id="admin-panel-today" class="admin-panel hidden space-y-4">
+          <p class="text-sm text-stone-600">حصص بكرة لكل مجموعة، بالطالبات وأرقامهم كأزرار واتساب جاهزة.</p>
+          <div id="today-list" class="space-y-4"></div>
         </div>
 
         <!-- Admin Tab 2: Course Bookings -->
@@ -546,6 +553,7 @@
                     <th class="p-3.5 whitespace-nowrap">المتدربة</th>
                     <th class="p-3.5 whitespace-nowrap">الكورس / المجموعة</th>
                     <th class="p-3.5 whitespace-nowrap">المدفوع / الإجمالي</th>
+                    <th class="p-3.5 whitespace-nowrap">المتبقي</th>
                     <th class="p-3.5 whitespace-nowrap">طريقة الدفع</th>
                     <th class="p-3.5 whitespace-nowrap">الحالة</th>
                     <th class="p-3.5 whitespace-nowrap">إجراءات</th>
@@ -751,6 +759,14 @@
             <input name="txRef" type="text" placeholder="مثال: 94820173" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2 text-sm" />
           </div>
           <p class="sm:col-span-2 text-[11px] text-stone-600">بعد التحويل اكتبي البيانات دي (لو متوفرة) عشان الإدارة تراجع التحويل وتأكد مكانك بسرعة.</p>
+        </div>
+        <div id="booking-receipt-block" class="hidden">
+          <label class="block text-xs font-bold text-plum-900 mb-1.5" for="booking-receipt-input">صورة إيصال التحويل (اختياري)</label>
+          <input id="booking-receipt-input" type="file" accept="image/png,image/jpeg" class="w-full text-xs rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 file:mr-2 file:rounded-lg file:border-0 file:bg-plum-700 file:text-white file:px-3 file:py-1.5 file:text-xs file:font-bold" />
+          <p id="booking-receipt-hint" class="text-[11px] text-stone-500 mt-1">صورة واحدة، JPG أو PNG، أقصى 5 ميجا. لو مفيش إيصال، الحجز بيتسجل بحالة «بانتظار الإيصال».</p>
+          <div id="booking-receipt-preview" class="hidden mt-2">
+            <img id="booking-receipt-img" class="w-24 h-24 object-cover rounded-xl border border-cream-200" alt="إيصال التحويل" />
+          </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-plum-900 mb-1.5">ملاحظات أو مستوى الخبرة الحالي</label>
@@ -1472,6 +1488,9 @@
       const deposit = Number(form.paidAmount.value) || (course ? course.deposit : 0);
       const box = document.getElementById('booking-payment-hint');
       const transferFields = document.getElementById('booking-transfer-fields');
+      const receiptBlock = document.getElementById('booking-receipt-block');
+      const needsReceipt = (method === 'فودافون كاش' || method === 'InstaPay');
+      if (receiptBlock) receiptBlock.classList.toggle('hidden', !needsReceipt);
 
       if (method === 'فودافون كاش') {
         transferFields.classList.remove('hidden');
@@ -1599,6 +1618,7 @@
       document.getElementById(`admin-panel-${currentAdminTab}`).classList.remove('hidden');
 
       if (currentAdminTab === 'overview') renderAdminOverview();
+      if (currentAdminTab === 'today') renderAdminToday();
       if (currentAdminTab === 'bookings') renderAdminBookings();
       if (currentAdminTab === 'orders') renderAdminOrders();
       if (currentAdminTab === 'groups') renderAdminGroups();
@@ -1622,6 +1642,54 @@
       const totalPending = coursesPending + ordersPending;
       const netProfit = totalCollected - totalExpenses;
       return { coursesIncome, ordersIncome, totalCollected, totalPending, totalExpenses, netProfit };
+    }
+
+    const DAY_NAMES_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+    function tomorrowSessions() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      const dayName = DAY_NAMES_AR[d.getDay()];
+      const out = [];
+      state.groups.forEach(g => {
+        if (String(g.schedule || '').indexOf(dayName) === -1) return;
+        const students = state.bookings.filter(b => b.groupId === g.id && b.status !== 'ملغي');
+        if (!students.length) return;
+        out.push({ group: g, students: students });
+      });
+      return out;
+    }
+
+    function renderAdminToday() {
+      const box = document.getElementById('today-list');
+      if (!box) return;
+      const iso = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      const dateLabel = formatDateAr(iso);
+      const sessions = tomorrowSessions();
+      if (!sessions.length) {
+        box.innerHTML = '<div class="soft-card rounded-2xl p-8 text-center text-stone-500 text-sm">مفيش حصص متسجلة بكرة (' + dateLabel + ').</div>';
+        return;
+      }
+      box.innerHTML = sessions.map(s => {
+        const rows = s.students.map(b => {
+          const wa = 'https://wa.me/' + normalizeEgyptPhone(b.phone) + '?text=' + encodeURIComponent('تذكير بحصة بكرة — ' + (s.group.label || ''));
+          const rem = Math.max(0, Number(b.totalPrice || 0) - Number(b.paidAmount || 0));
+          return '<div class="flex items-center justify-between gap-2 border-b border-cream-100 py-2 last:border-0">'
+            + '<div><div class="font-bold text-plum-900 text-sm">' + b.studentName + '</div>'
+            + '<div class="text-[11px] text-stone-500" dir="ltr">' + b.phone + '</div></div>'
+            + '<div class="flex items-center gap-2">'
+            + (rem > 0 ? '<span class="text-[11px] font-bold text-rose-700">فاضل ' + formatEGP(rem) + '</span>' : '')
+            + '<a href="' + wa + '" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sage-700 text-white text-[11px] font-bold">واتساب</a>'
+            + '</div></div>';
+        }).join('');
+        return '<div class="soft-card rounded-2xl p-4 space-y-2">'
+          + '<div class="flex items-start justify-between gap-2">'
+          + '<div><h3 class="font-extrabold text-plum-900 text-sm">' + (s.group.label || '') + '</h3>'
+          + '<p class="text-[11px] text-stone-500">' + (s.group.schedule || '') + ' • ' + s.students.length + ' طالبة</p></div>'
+          + '<span class="text-[11px] font-bold bg-cream-100 text-plum-800 px-2 py-0.5 rounded-md">بكرة ' + dateLabel + '</span></div>'
+          + '<div>' + rows + '</div></div>';
+      }).join('');
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderAdminOverview() {
@@ -1709,6 +1777,11 @@
       body.innerHTML = rows.map(b => {
         const course = getCourse(b.courseId);
         const group = getGroup(b.groupId);
+        const rowRemaining = (b.remaining !== undefined && b.remaining !== null && b.remaining !== '')
+          ? Math.max(0, Number(b.remaining))
+          : Math.max(0, Number(b.totalPrice || 0) - Number(b.paidAmount || 0));
+        const courseName = b.courseTitle || (course ? course.title : 'الكورس');
+        const waReminderHref = 'https://wa.me/' + normalizeEgyptPhone(b.phone) + '?text=' + encodeURIComponent('فاضل على حضرتك ' + rowRemaining + ' ج من ' + courseName);
         const badge = b.status === 'مكتمل'
           ? 'bg-sage-100 text-sage-700'
           : b.status === 'مؤكد'
@@ -1731,10 +1804,16 @@
               <div class="font-bold text-sage-700">${formatEGP(b.paidAmount)}</div>
               <div class="text-[11px] text-stone-500">من ${formatEGP(b.totalPrice)}</div>
             </td>
+            <td class="p-3.5 whitespace-nowrap">
+              ${rowRemaining > 0
+                ? `<div class="font-bold text-rose-700">${formatEGP(rowRemaining)}</div>`
+                : `<div class="font-bold text-sage-700">خالص</div>`}
+            </td>
             <td class="p-3.5 text-xs text-stone-600 whitespace-nowrap">
               <div class="font-semibold text-plum-900">${b.paymentMethod}</div>
               ${b.senderWallet ? `<div class="text-[11px] text-stone-500">محفظة: ${b.senderWallet}</div>` : ''}
               ${b.txRef ? `<div class="text-[11px] text-gold-600 font-bold">مرجع: ${b.txRef}</div>` : ''}
+              ${b.receiptUrl ? `<a href="${b.receiptUrl}" target="_blank" rel="noopener" class="text-[11px] font-bold text-plum-700 underline">الإيصال</a>` : `<div class="text-[11px] text-stone-400">مفيش إيصال</div>`}
             </td>
             <td class="p-3.5">
               <select data-booking-status="${b.code}" class="rounded-lg border border-cream-300 px-2 py-1 text-xs font-bold ${badge}">
@@ -1743,6 +1822,9 @@
             </td>
             <td class="p-3.5 whitespace-nowrap">
               <div class="flex items-center gap-1.5">
+                <a href="${waReminderHref}" target="_blank" rel="noopener" class="p-1.5 rounded-lg bg-sage-700 text-white hover:opacity-90" title="واتساب: المتبقي">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                </a>
                 <button type="button" data-booking-pay="${b.code}" class="p-1.5 rounded-lg bg-sage-100 text-sage-700 hover:bg-sage-200" title="تسجيل كامل المبلغ">
                   <i data-lucide="banknote" class="w-4 h-4"></i>
                 </button>
@@ -2063,6 +2145,47 @@
     });
     document.getElementById('receipt-copy-btn').addEventListener('click', () => copyTextSafe(lastReceiptCopyText));
     document.getElementById('booking-form').paymentMethod.addEventListener('change', renderBookingPaymentHint);
+
+    function readReceiptFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const comma = result.indexOf(',');
+          resolve({ name: file.name, mime: file.type, data: comma === -1 ? '' : result.slice(comma + 1) });
+        };
+        reader.onerror = () => reject(new Error('تعذر قراءة الصورة'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const receiptInput = document.getElementById('booking-receipt-input');
+    if (receiptInput) {
+      receiptInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        const hint = document.getElementById('booking-receipt-hint');
+        const preview = document.getElementById('booking-receipt-preview');
+        const img = document.getElementById('booking-receipt-img');
+        preview.classList.add('hidden');
+        if (!file) return;
+        if (['image/jpeg', 'image/png'].indexOf(file.type) === -1) {
+          hint.textContent = 'لازم صورة JPG أو PNG.';
+          hint.className = 'text-[11px] text-rose-700 mt-1 font-bold';
+          e.target.value = '';
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          hint.textContent = 'الصورة أكبر من 5 ميجا — صغريها وجربي تاني.';
+          hint.className = 'text-[11px] text-rose-700 mt-1 font-bold';
+          e.target.value = '';
+          return;
+        }
+        hint.textContent = 'الإيصال جاهز (' + Math.round(file.size / 1024) + ' كيلو).';
+        hint.className = 'text-[11px] text-sage-700 mt-1 font-bold';
+        img.src = URL.createObjectURL(file);
+        preview.classList.remove('hidden');
+      });
+    }
     document.getElementById('booking-paid-input').addEventListener('input', renderBookingPaymentHint);
 
     document.getElementById('admin-new-booking-btn').addEventListener('click', () => openBookingModal(state.courses[0].id));
@@ -2105,11 +2228,24 @@
 
       const oldLabel = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'جاري تسجيل الحجز...'; }
+      let receipt = null;
+      const fileInput = document.getElementById('booking-receipt-input');
+      const receiptFile = fileInput && fileInput.files ? fileInput.files[0] : null;
+      if (receiptFile && (booking.paymentMethod === 'فودافون كاش' || booking.paymentMethod === 'InstaPay')) {
+        try {
+          receipt = await readReceiptFile(receiptFile);
+        } catch (err) {
+          receipt = null;
+        }
+      }
+      const payloadBooking = Object.assign({}, booking);
+      if (receipt) payloadBooking.receipt = receipt;
+
       let serverBooking = null;
       let errorText = '';
       if (hasEndpoint()) {
         try {
-          const data = await apiPost('booking', { booking: booking });
+          const data = await apiPost('booking', { booking: payloadBooking });
           serverBooking = (data && data.booking) ? data.booking : { code: data && data.code, status: data && data.status };
           if (data && data.groups) applyGroups(data.groups);
           remoteOnline = true;
@@ -2134,7 +2270,17 @@
       if (serverBooking && serverBooking.code) {
         const code = serverBooking.code;
         const status = serverBooking.status || 'قيد التأكيد';
-        state.bookings.unshift(Object.assign({}, booking, { code: code, status: status, createdAt: new Date().toISOString().slice(0, 10) }));
+        state.bookings.unshift(Object.assign({}, booking, {
+          code: code,
+          status: status,
+          remaining: (serverBooking.remaining !== undefined) ? Number(serverBooking.remaining) : Math.max(0, Number(booking.totalPrice) - Number(booking.paidAmount)),
+          receiptUrl: serverBooking.receiptUrl || '',
+          createdAt: new Date().toISOString().slice(0, 10)
+        }));
+        if (receiptInput) {
+          receiptInput.value = '';
+          document.getElementById('booking-receipt-preview').classList.add('hidden');
+        }
         group.enrolled = Number(group.enrolled || 0) + 1;
         saveState();
         closeModal('modal-booking');
