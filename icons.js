@@ -10,6 +10,8 @@
     var wrap = document.createElement('span');
     wrap.innerHTML = svg;
     var node = wrap.firstChild;
+    var keepId = el.getAttribute('id');
+    if (keepId) node.setAttribute('id', keepId);
     if (el.parentNode) el.parentNode.replaceChild(node, el);
   }
   window.lucide = {
