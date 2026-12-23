@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>إعداد الطلبات — أتيليه وأكاديمية خيوط</title>
+<style>
+  :root {
+    --plum: #653343;
+    --plum-dark: #4F2634;
+    --gold: #B8924A;
+    --cream: #FDFBF7;
+    --cream-2: #F8F3EA;
+    --line: #E2D0B6;
+    --sage: #355E4B;
+    --rose: #B3455A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background: var(--cream);
+    color: #3a3336;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 60px; }
+  header.top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .logo { width: 44px; height: 44px; border-radius: 14px; background: var(--plum); color: var(--cream-2); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+  h1 { font-size: 20px; margin: 0; color: var(--plum-dark); }
+  .sub { font-size: 13px; color: #7a6f73; margin: 2px 0 0; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .card h2 { font-size: 16px; margin: 0 0 6px; color: var(--plum-dark); display: flex; gap: 8px; align-items: center; }
+  .num { width: 26px; height: 26px; border-radius: 9px; background: var(--cream-2); color: var(--plum); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex: 0 0 auto; }
+  .card p { margin: 6px 0; font-size: 14px; }
+  ol, ul { margin: 8px 0; padding-inline-start: 20px; }
+  li { margin-bottom: 6px; font-size: 14px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 12px; border: 0; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .btn-main { background: var(--plum); color: #fff; width: 100%; margin-top: 8px; }
+  .btn-main:active { background: var(--plum-dark); }
+  .btn-gold { background: var(--gold); color: #fff; width: 100%; margin-top: 8px; }
+  .btn-ghost { background: #fff; color: var(--plum); border: 1px solid var(--line); }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; unicode-bidi: embed; }
+  .hint { background: var(--cream-2); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-top: 10px; }
+  .warn { background: #FFF6E8; border: 1px solid #E9C98A; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-top: 10px; }
+  input[type="text"], input[type="url"] { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); font-family: inherit; font-size: 14px; direction: ltr; text-align: left; background: #fff; }
+  .status { margin-top: 10px; font-size: 13px; font-weight: 700; padding: 10px 12px; border-radius: 12px; display: none; }
+  .status.ok { display: block; background: #E7F1EB; color: var(--sage); border: 1px solid #B9D3C4; }
+  .status.err { display: block; background: #FDECEE; color: var(--rose); border: 1px solid #F3C3CA; }
+  .status.busy { display: block; background: var(--cream-2); color: #7a6f73; border: 1px solid var(--line); }
+  a { color: var(--plum); }
+  .foot { font-size: 12px; color: #8a7f83; text-align: center; margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">خ</div>
+    <div>
+      <h1>إعداد الحجوزات على جوجل شيت</h1>
+      <p class="sub">أتيليه وأكاديمية خيوط — خطوات للمسؤولة (5 دقايق)</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <p><strong>الصفحة دي مش للزوار.</strong> منها بتربطي الموقع بشيت الحجوزات، وبعدها كل حجز كورس أو طلب تفصيل بيتحفظ في الشيت أول ما العميلة تدوس تأكيد، وكمان بيوصلك إيميل.</p>
+    <div class="warn">لحد ما تخلصي الخطوات دي، أي حجز بيتبعت على واتساب بدل الشيت — عشان ما يضيعش حجز.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">1</span> افتحي محرر سكربت جوجل</h2>
+    <p>من متصفح الموبايل، وبنفس إيميل جوجل اللي هيتعمل عليه الشيت:</p>
+    <a class="btn btn-main" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">افتحي مشروع سكربت جديد</a>
+    <p>لو طلب تسجيل دخول، سجلي بنفس حساب جوجل.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span> انسخي الكود والصقيه</h2>
+    <ol>
+      <li>في المحرر، امسحي أي كود موجود (حددي الكل وامسحي).</li>
+      <li>اضغطي الزرار اللي تحت، وبعدين الصقي في المحرر (اضغطي مطوّل → Paste).</li>
+      <li>اضغطي أيقونة الحفظ 💾 (أو Ctrl+S).</li>
+    </ol>
+    <button class="btn btn-gold" id="copy-code-btn" type="button">انسخي كود السكربت</button>
+    <div class="status" id="copy-status"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span> انشري السكربت كـ Web app</h2>
+    <ol>
+      <li>فوق على اليمين: <strong>Deploy</strong> → <strong>New deployment</strong>.</li>
+      <li>جنب "Select type" اضغطي الترس ⚙️ → اختاري <strong>Web app</strong>.</li>
+      <li><strong>Execute as</strong>: <strong>Me</strong>.</li>
+      <li><strong>Who has access</strong>: <strong>Anyone</strong> (مهم جداً، مش "Anyone with Google account").</li>
+      <li>اضغطي <strong>Deploy</strong>.</li>
+      <li>هيطلب <strong>Authorize access</strong> → اختاري حسابك → <strong>Advanced</strong> → <strong>Go to ... (unsafe)</strong> → <strong>Allow</strong>.</li>
+      <li>انسخي الرابط اللي بيظهر (بينتهي بـ <code>/exec</code>).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">4</span> الصقي الرابط هنا واختري الاتصال</h2>
+    <p>الشيت بيتعمل تلقائي أول مرة (اسمه: <strong>خيوط — الحجوزات</strong>).</p>
+    <input type="url" id="endpoint-input" placeholder="https://script.google.com/macros/s/..../exec" autocomplete="off" />
+    <button class="btn btn-main" id="test-btn" type="button">اختبار الاتصال</button>
+    <div class="status" id="test-status"></div>
+    <div class="hint">لما يطلع "تمام"، ابعتيلنا الرابط في الشات عشان نثبته في الموقع نفسه، وبعدها كل الزوار بيحجزوا على الشيت.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">5</span> كلمة سر لوحة الإدارة</h2>
+    <p>لوحة الإدارة بتفتح من <code>/khuyoot-atelier/#admin</code> بكلمة سر خاصة. مش مكتوبة هنا عشان ما حدش يشوفها — موجودة في الشات مع إنسي. تقدري تغيريها في أي وقت.</p>
+  </div>
+
+  <p class="foot">لو حصلت مشكلة في أي خطوة، ابعتي صورة الشاشة في الشات.</p>
+</div>
+
+<script>
+  const copyBtn = document.getElementById('copy-code-btn');
+  const copyStatus = document.getElementById('copy-status');
+  const testBtn = document.getElementById('test-btn');
+  const endpointInput = document.getElementById('endpoint-input');
+  const testStatus = document.getElementById('test-status');
+
+  function setStatus(el, kind, text) {
+    el.className = 'status ' + kind;
+    el.innerHTML = text;
+  }
+
+  copyBtn.addEventListener('click', async () => {
+    setStatus(copyStatus, 'busy', 'بنجهز الكود...');
+    try {
+      const res = await fetch('../apps-script/Code.gs', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const code = await res.text();
+      await navigator.clipboard.writeText(code);
+      setStatus(copyStatus, 'ok', 'تم نسخ الكود. الصقيه في المحرر واضغطي حفظ.');
+    } catch (err) {
+      setStatus(copyStatus, 'err', 'النسخ التلقائي مش شغال على المتصفح ده. افتحي ملف <a href="../apps-script/Code.gs" target="_blank">Code.gs</a> وانسخيه يدوي.');
+    }
+  });
+
+  const saved = localStorage.getItem('khuyoot_endpoint_override');
+  if (saved) endpointInput.value = saved;
+
+  testBtn.addEventListener('click', async () => {
+    const url = endpointInput.value.trim();
+    if (!url || url.length < 30) {
+      setStatus(testStatus, 'err', 'الصقي رابط الـ Web app كامل (بينتهي بـ /exec).');
+      return;
+    }
+    setStatus(testStatus, 'busy', 'بنجرب الاتصال...');
+    try {
+      const res = await fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 'action=ping&t=' + Date.now(), { redirect: 'follow' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || data.ok !== true) throw new Error((data && data.error) || 'رد غير متوقع');
+      localStorage.setItem('khuyoot_endpoint_override', url);
+      let html = 'تمام، الاتصال شغال ✅ (نسخة ' + (data.version || '') + ')';
+      if (data.sheetUrl) html += '<br>الشيت: <a href="' + data.sheetUrl + '" target="_blank" rel="noopener">افتحي شيت الحجوزات</a>';
+      html += '<br>ابعتيلنا الرابط في الشات عشان نثبته في الموقع.';
+      setStatus(testStatus, 'ok', html);
+    } catch (err) {
+      setStatus(testStatus, 'err', 'مش قادر أوصل. راجعي: الرابط كامل؟ Who has access = Anyone؟ وبعدها جرّبي تاني.<br><span class="mono">' + (err.message || '') + '</span>');
+    }
+  });
+</script>
+</body>
+</html>
