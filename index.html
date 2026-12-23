@@ -117,6 +117,10 @@
 
       <!-- Right Action -->
       <div class="flex items-center gap-2">
+        <button type="button" data-nav="admin" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-xs font-bold transition">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          دخول
+        </button>
         <button type="button" id="quick-track-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-cream-300 bg-white text-plum-800 text-xs font-bold hover:bg-cream-100 transition">
           <i data-lucide="search" class="w-3.5 h-3.5"></i>
           متابعة حجز
@@ -137,6 +141,9 @@
       </button>
       <button type="button" data-nav="tailoring" class="nav-btn-mobile w-full text-right px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2">
         <i data-lucide="sparkles" class="w-4 h-4"></i> طلب تفصيل خاص
+      </button>
+      <button type="button" data-nav="admin" class="nav-btn-mobile w-full text-right px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2">
+        <i data-lucide="lock" class="w-4 h-4"></i> دخول المسؤولة
       </button>
       <button type="button" id="mobile-track-btn" class="w-full text-right px-3.5 py-2 rounded-xl text-sm font-semibold text-plum-700 bg-cream-100 flex items-center gap-2">
         <i data-lucide="search" class="w-4 h-4"></i> متابعة حجز أو طلب برقم الكود
@@ -851,6 +858,41 @@
   </div>
 
   <!-- Modal: Edit Measurements -->
+  <!-- Modal: Edit group (dates / capacity / label) -->
+  <div id="modal-group-edit" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200">
+      <div class="p-5 border-b border-cream-200 flex items-center justify-between">
+        <h3 class="font-extrabold text-plum-900 text-lg">تعديل المجموعة</h3>
+        <button type="button" data-close-modal="modal-group-edit" class="p-1.5 rounded-lg hover:bg-cream-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="group-edit-form" class="p-5 space-y-4">
+        <input type="hidden" name="groupId" />
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1.5">اسم المجموعة</label>
+          <input name="label" required type="text" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1.5">المواعيد</label>
+          <input name="schedule" required type="text" placeholder="مثال: السبت والاثنين — 11:00 ص" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">تاريخ البداية</label>
+            <input name="startDate" required type="date" dir="ltr" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">عدد المقاعد</label>
+            <input name="capacity" required type="number" min="1" max="60" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+        <p class="text-[11px] text-stone-500">عدد المسجلات بيتحسب تلقائي من الحجوزات، فمش محتاج تعديل هنا.</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-sm font-bold">حفظ التعديل</button>
+      </form>
+    </div>
+  </div>
+
   <div id="modal-measurements" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-cream-200">
       <div class="p-5 border-b border-cream-200 flex items-center justify-between">
@@ -1077,6 +1119,15 @@
       const bytes = new TextEncoder().encode(text);
       const digest = await crypto.subtle.digest('SHA-256', bytes);
       return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function applyGroups(list) {
+      if (!Array.isArray(list) || !list.length) return;
+      state.groups = list.map(g => Object.assign({}, g, {
+        enrolled: Number(g.enrolled) || 0,
+        capacity: Number(g.capacity) || 8
+      }));
+      saveState();
     }
 
     function applyRemoteSettings(settings) {
@@ -1870,9 +1921,14 @@
                 <h3 class="font-extrabold text-plum-900 text-sm">${g.label}</h3>
                 <p class="text-xs text-stone-500 mt-0.5">${course ? course.title : ''}</p>
               </div>
-              <button type="button" data-del-group="${g.id}" class="p-1 text-stone-400 hover:text-rose-600" title="حذف المجموعة">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-edit-group="${g.id}" class="p-1 text-stone-400 hover:text-plum-700" title="تعديل المجموعة">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-del-group="${g.id}" class="p-1 text-stone-400 hover:text-rose-600" title="حذف المجموعة">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
             </div>
             <div class="text-xs text-stone-600 space-y-1">
               <div><i data-lucide="clock" class="w-3.5 h-3.5 inline ml-1"></i>${g.schedule}</div>
@@ -1910,6 +1966,9 @@
           const g = getGroup(btn.dataset.capDec);
           if (g && g.capacity > g.enrolled && g.capacity > 1) { g.capacity -= 1; saveState(); renderAdminGroups(); pushSettingsToServer(); }
         });
+      });
+      grid.querySelectorAll('[data-edit-group]').forEach(btn => {
+        btn.addEventListener('click', () => openGroupEdit(btn.dataset.editGroup));
       });
       grid.querySelectorAll('[data-del-group]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2052,9 +2111,19 @@
         try {
           const data = await apiPost('booking', { booking: booking });
           serverBooking = (data && data.booking) ? data.booking : { code: data && data.code, status: data && data.status };
+          if (data && data.groups) applyGroups(data.groups);
           remoteOnline = true;
         } catch (err) {
-          errorText = (err && err.message) ? err.message : 'تعذر الاتصال بالسيرفر';
+          const msg = (err && err.message) ? err.message : 'تعذر الاتصال بالسيرفر';
+          if (msg.indexOf('اكتملت') !== -1) {
+            showToast(msg, 'error');
+            closeModal('modal-booking');
+            if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+            await loadPublicSettings();
+            renderCourses();
+            return;
+          }
+          errorText = msg;
           remoteOnline = false;
         }
       } else {
@@ -2246,6 +2315,36 @@
       renderAdminGroups();
       showToast('تمت إضافة المجموعة بنجاح');
       pushSettingsToServer();
+    });
+
+    // Edit group modal
+    function openGroupEdit(groupId) {
+      const g = getGroup(groupId);
+      if (!g) return;
+      const form = document.getElementById('group-edit-form');
+      form.groupId.value = g.id;
+      form.label.value = g.label || '';
+      form.schedule.value = g.schedule || '';
+      form.startDate.value = String(g.startDate || '').slice(0, 10);
+      form.capacity.value = Number(g.capacity) || 8;
+      openModal('modal-group-edit');
+    }
+
+    document.getElementById('group-edit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const g = getGroup(fd.get('groupId'));
+      if (!g) return;
+      g.label = String(fd.get('label') || '').trim();
+      g.schedule = String(fd.get('schedule') || '').trim();
+      g.startDate = String(fd.get('startDate') || '');
+      g.capacity = Math.max(1, Number(fd.get('capacity')) || 8);
+      saveState();
+      closeModal('modal-group-edit');
+      renderAdminGroups();
+      renderCourses();
+      pushSettingsToServer();
+      showToast('تم حفظ بيانات المجموعة');
     });
 
     // Edit measurements modal
