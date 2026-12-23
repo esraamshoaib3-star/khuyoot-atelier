@@ -465,6 +465,7 @@
           <button type="button" data-admin-tab="today" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">النهاردة</button>
           <button type="button" data-admin-tab="bookings" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">حجوزات الكورسات (<span id="badge-bookings-count">0</span>)</button>
           <button type="button" data-admin-tab="orders" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">طلبات التفصيل والقياسات (<span id="badge-orders-count">0</span>)</button>
+          <button type="button" data-admin-tab="courses" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">الكورسات</button>
           <button type="button" data-admin-tab="groups" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">جدول المجموعات</button>
           <button type="button" data-admin-tab="finance" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">المصروفات والأرباح</button>
           <button type="button" data-admin-tab="settings" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">الإعدادات</button>
@@ -511,25 +512,7 @@
               <option value="ملغي">ملغي</option>
             </select>
           </div>
-          <div class="soft-card rounded-2xl overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm text-right">
-                <thead class="bg-cream-100 text-plum-900 text-xs font-bold border-b border-cream-200">
-                  <tr>
-                    <th class="p-3.5 whitespace-nowrap">الكود</th>
-                    <th class="p-3.5 whitespace-nowrap">المتدربة</th>
-                    <th class="p-3.5 whitespace-nowrap">الكورس / المجموعة</th>
-                    <th class="p-3.5 whitespace-nowrap">المدفوع / الإجمالي</th>
-                    <th class="p-3.5 whitespace-nowrap">المتبقي</th>
-                    <th class="p-3.5 whitespace-nowrap">طريقة الدفع</th>
-                    <th class="p-3.5 whitespace-nowrap">الحالة</th>
-                    <th class="p-3.5 whitespace-nowrap">إجراءات</th>
-                  </tr>
-                </thead>
-                <tbody id="bookings-table-body" class="divide-y divide-cream-100"></tbody>
-              </table>
-            </div>
-          </div>
+          <div id="bookings-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
 
         <!-- Admin Tab 3: Custom Tailoring Orders & Measurements -->
@@ -550,6 +533,12 @@
             </select>
           </div>
           <div id="orders-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Admin Tab: Courses -->
+        <div id="admin-panel-courses" class="admin-panel hidden space-y-4">
+          <p class="text-sm text-stone-600">تعديل اسم الكورس، السعر، العربون، المدة، والمحتوى. التعديل بيظهر لكل الزوار بعد الحفظ.</p>
+          <div id="admin-courses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
         <!-- Admin Tab 4: Groups Schedule -->
@@ -841,6 +830,111 @@
   </div>
 
   <!-- Modal: Edit Measurements -->
+  <!-- Modal: Edit booking -->
+  <div id="modal-booking-edit" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200">
+      <div class="p-5 border-b border-cream-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-plum-900 text-lg">تعديل الحجز</h3>
+          <p id="booking-edit-code" class="text-xs text-stone-500 mt-0.5"></p>
+        </div>
+        <button type="button" data-close-modal="modal-booking-edit" class="p-1.5 rounded-lg hover:bg-cream-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="booking-edit-form" class="p-5 space-y-4">
+        <input type="hidden" name="code" />
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1.5">اسم المتدربة</label>
+          <input name="studentName" required type="text" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1.5">الموبايل / واتساب</label>
+          <input name="phone" required type="tel" dir="ltr" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">المدفوع (جنيه)</label>
+            <input name="paidAmount" type="number" min="0" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">الحالة</label>
+            <select name="status" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm">
+              <option>قيد التأكيد</option>
+              <option>بانتظار الإيصال</option>
+              <option>بانتظار مراجعة التحويل</option>
+              <option>مؤكد</option>
+              <option>مكتمل</option>
+              <option>ملغي</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1.5">ملاحظات</label>
+          <textarea name="notes" rows="2" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm"></textarea>
+        </div>
+        <p id="booking-edit-remaining" class="text-[11px] text-stone-500"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-sm font-bold">حفظ التعديل</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit course -->
+  <div id="modal-course-edit" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200">
+      <div class="p-5 border-b border-cream-200 flex items-center justify-between">
+        <h3 class="font-extrabold text-plum-900 text-lg">تعديل الكورس</h3>
+        <button type="button" data-close-modal="modal-course-edit" class="p-1.5 rounded-lg hover:bg-cream-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="course-edit-form" class="p-5 space-y-4">
+        <input type="hidden" name="courseId" />
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1.5">اسم الكورس</label>
+          <input name="title" required type="text" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">التصنيف</label>
+            <select name="category" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm">
+              <option value="casual">كاجوال</option>
+              <option value="soiree">سواريه</option>
+              <option value="combo">دبلومة شاملة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">المستوى</label>
+            <input name="level" type="text" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-3">
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">المدة</label>
+            <input name="duration" type="text" placeholder="مثال: 6 أسابيع (12 حصة)" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+          </div>
+          <div class="col-span-1">
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">السعر</label>
+            <input name="price" type="number" min="0" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+          </div>
+          <div class="col-span-1">
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">العربون</label>
+            <input name="deposit" type="number" min="0" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1.5">وصف قصير</label>
+          <textarea name="summary" rows="2" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1.5">محتوى الكورس (سطر لكل بند)</label>
+          <textarea name="syllabus" rows="5" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-sm font-bold">حفظ تعديل الكورس</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal: Edit group (dates / capacity / label) -->
   <div id="modal-group-edit" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200">
@@ -1132,6 +1226,13 @@
       ['brandName', 'ownerName', 'whatsapp', 'address', 'vodafoneCash', 'instapay'].forEach(key => {
         if (typeof settings[key] === 'string' && settings[key].trim() !== '') state.settings[key] = settings[key];
       });
+      if (Array.isArray(settings.courses) && settings.courses.length) {
+        state.courses = settings.courses.map(c => Object.assign({}, c, {
+          price: Number(c.price) || 0,
+          deposit: Number(c.deposit) || 0,
+          syllabus: Array.isArray(c.syllabus) ? c.syllabus : []
+        }));
+      }
       if (Array.isArray(settings.groups) && settings.groups.length) {
         state.groups = settings.groups.map(g => Object.assign({}, g, {
           enrolled: Number(g.enrolled) || 0,
@@ -1184,7 +1285,7 @@
       }
       clearTimeout(syncTimer);
       syncTimer = setTimeout(() => {
-        apiPost('saveSettings', { key: adminKey, settings: state.settings, groups: state.groups })
+        apiPost('saveSettings', { key: adminKey, settings: state.settings, groups: state.groups, courses: state.courses })
           .then(() => { remoteOnline = true; updateSyncBar(); showToast('اتحفظ في جوجل شيت'); })
           .catch(err => { remoteOnline = false; updateSyncBar(); showToast('اتحفظ على الشاشة بس، مش في الشيت: ' + (err.message || ''), 'error'); });
       }, 350);
@@ -1546,13 +1647,13 @@
       const wrapEl = document.getElementById('receipt-icon-wrap');
       const iconEl = document.getElementById('receipt-icon');
       if (isSuccess) {
-        subEl.textContent = 'احتفظي بالكود لمتابعة حالة الحجز أو عند الحضور';
-        wrapEl.className = 'w-14 h-14 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center mx-auto';
-        iconEl.setAttribute('data-lucide', 'check-circle-2');
+        if (subEl) subEl.textContent = 'احتفظي بالكود لمتابعة حالة الحجز أو عند الحضور';
+        if (wrapEl) wrapEl.className = 'w-14 h-14 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center mx-auto';
+        if (iconEl) iconEl.setAttribute('data-lucide', 'check-circle-2');
       } else {
-        subEl.textContent = 'الحجز مش متسجل عندنا لسه — لازم تبعتيه على واتساب عشان ما يضيعش';
-        wrapEl.className = 'w-14 h-14 rounded-full bg-rose-50 text-rose-700 flex items-center justify-center mx-auto';
-        iconEl.setAttribute('data-lucide', 'alert-triangle');
+        if (subEl) subEl.textContent = 'الحجز مش متسجل عندنا لسه — لازم تبعتيه على واتساب عشان ما يضيعش';
+        if (wrapEl) wrapEl.className = 'w-14 h-14 rounded-full bg-rose-50 text-rose-700 flex items-center justify-center mx-auto';
+        if (iconEl) iconEl.setAttribute('data-lucide', 'alert-triangle');
       }
       document.getElementById('receipt-details').innerHTML = rows.map(([k, v]) => `
         <div class="flex items-center justify-between gap-2 border-b border-cream-200/70 pb-1 last:border-0">
@@ -1607,6 +1708,7 @@
       if (currentAdminTab === 'today') renderAdminToday();
       if (currentAdminTab === 'bookings') renderAdminBookings();
       if (currentAdminTab === 'orders') renderAdminOrders();
+      if (currentAdminTab === 'courses') renderAdminCourses();
       if (currentAdminTab === 'groups') renderAdminGroups();
       if (currentAdminTab === 'finance') renderAdminFinance();
       if (currentAdminTab === 'settings') fillSettingsForm();
@@ -1750,80 +1852,70 @@
       const sf = document.getElementById('bookings-status-filter').value;
       const rows = state.bookings.filter(b => {
         const matchStatus = sf === 'all' || b.status === sf;
-        const matchQ = !q || b.studentName.toLowerCase().includes(q) || b.phone.includes(q) || b.code.toLowerCase().includes(q);
+        const matchQ = !q || String(b.studentName || '').toLowerCase().includes(q) || String(b.phone || '').includes(q) || String(b.code || '').toLowerCase().includes(q);
         return matchStatus && matchQ;
       });
 
-      const body = document.getElementById('bookings-table-body');
+      const list = document.getElementById('bookings-list');
       if (!rows.length) {
-        body.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-stone-500">لا توجد حجوزات مطابقة للبحث</td></tr>`;
+        list.innerHTML = '<div class="md:col-span-2 soft-card rounded-2xl p-8 text-center text-stone-500 text-sm space-y-3">'
+          + '<div>لا توجد حجوزات مطابقة للبحث</div>'
+          + '<button type="button" id="empty-add-booking" class="px-4 py-2.5 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-xs font-bold inline-flex items-center gap-1.5">'
+          + '<i data-lucide="plus" class="w-4 h-4"></i> إضافة حجز كورس يدوي</button></div>';
+        const emptyBtn = document.getElementById('empty-add-booking');
+        if (emptyBtn) emptyBtn.addEventListener('click', () => openBookingModal(state.courses[0].id));
+        if (window.lucide) lucide.createIcons();
         return;
       }
 
-      body.innerHTML = rows.map(b => {
+      list.innerHTML = rows.map(b => {
         const course = getCourse(b.courseId);
         const group = getGroup(b.groupId);
         const rowRemaining = (b.remaining !== undefined && b.remaining !== null && b.remaining !== '')
           ? Math.max(0, Number(b.remaining))
           : Math.max(0, Number(b.totalPrice || 0) - Number(b.paidAmount || 0));
         const courseName = b.courseTitle || (course ? course.title : 'الكورس');
+        const groupLabel = b.groupLabel || (group ? group.label : '');
         const waReminderHref = 'https://wa.me/' + normalizeEgyptPhone(b.phone) + '?text=' + encodeURIComponent('فاضل على حضرتك ' + rowRemaining + ' ج من ' + courseName);
+        const statuses = ['قيد التأكيد', 'بانتظار الإيصال', 'بانتظار مراجعة التحويل', 'مؤكد', 'مكتمل', 'ملغي'];
         const badge = b.status === 'مكتمل'
-          ? 'bg-sage-100 text-sage-700'
+          ? 'bg-sage-100 text-sage-700 border-sage-700/30'
           : b.status === 'مؤكد'
-            ? 'bg-amber-50 text-gold-600'
+            ? 'bg-amber-50 text-gold-600 border-gold-400/50'
             : b.status === 'ملغي'
-              ? 'bg-rose-100 text-rose-700'
-              : 'bg-cream-200 text-plum-800';
-        return `
-          <tr class="hover:bg-cream-50/70">
-            <td class="p-3.5 font-extrabold text-plum-800 whitespace-nowrap">${b.code}</td>
-            <td class="p-3.5">
-              <div class="font-bold text-plum-900">${b.studentName}</div>
-              <div class="text-xs text-stone-500">${b.phone}</div>
-            </td>
-            <td class="p-3.5">
-              <div class="font-semibold text-stone-800">${course ? course.title : 'كورس'}</div>
-              <div class="text-xs text-stone-500">${group ? `${group.label} (${group.schedule})` : ''}</div>
-            </td>
-            <td class="p-3.5 whitespace-nowrap">
-              <div class="font-bold text-sage-700">${formatEGP(b.paidAmount)}</div>
-              <div class="text-[11px] text-stone-500">من ${formatEGP(b.totalPrice)}</div>
-            </td>
-            <td class="p-3.5 whitespace-nowrap">
-              ${rowRemaining > 0
-                ? `<div class="font-bold text-rose-700">${formatEGP(rowRemaining)}</div>`
-                : `<div class="font-bold text-sage-700">خالص</div>`}
-            </td>
-            <td class="p-3.5 text-xs text-stone-600 whitespace-nowrap">
-              <div class="font-semibold text-plum-900">${b.paymentMethod}</div>
-              ${b.senderWallet ? `<div class="text-[11px] text-stone-500">محفظة: ${b.senderWallet}</div>` : ''}
-              ${b.txRef ? `<div class="text-[11px] text-gold-600 font-bold">مرجع: ${b.txRef}</div>` : ''}
-              ${b.receiptUrl ? `<a href="${b.receiptUrl}" target="_blank" rel="noopener" class="text-[11px] font-bold text-plum-700 underline">الإيصال</a>` : `<div class="text-[11px] text-stone-400">مفيش إيصال</div>`}
-            </td>
-            <td class="p-3.5">
-              <select data-booking-status="${b.code}" class="rounded-lg border border-cream-300 px-2 py-1 text-xs font-bold ${badge}">
-                ${['قيد التأكيد', 'بانتظار مراجعة التحويل', 'مؤكد', 'مكتمل', 'ملغي'].map(st => `<option value="${st}" ${b.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-              </select>
-            </td>
-            <td class="p-3.5 whitespace-nowrap">
-              <div class="flex items-center gap-1.5">
-                <a href="${waReminderHref}" target="_blank" rel="noopener" class="p-1.5 rounded-lg bg-sage-700 text-white hover:opacity-90" title="واتساب: المتبقي">
-                  <i data-lucide="message-circle" class="w-4 h-4"></i>
-                </a>
-                <button type="button" data-booking-pay="${b.code}" class="p-1.5 rounded-lg bg-sage-100 text-sage-700 hover:bg-sage-200" title="تسجيل كامل المبلغ">
-                  <i data-lucide="banknote" class="w-4 h-4"></i>
-                </button>
-                <button type="button" data-booking-del="${b.code}" class="p-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100" title="حذف الحجز">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
+              ? 'bg-rose-100 text-rose-700 border-rose-200'
+              : 'bg-cream-200 text-plum-800 border-cream-300';
+        return '<div class="soft-card rounded-2xl p-4 space-y-3">'
+          + '<div class="flex items-start justify-between gap-2">'
+          + '<div class="min-w-0">'
+          + '<div class="flex items-center gap-2 flex-wrap"><span class="text-xs font-extrabold text-plum-700 bg-cream-100 px-2 py-0.5 rounded-md">' + b.code + '</span>'
+          + '<h3 class="font-extrabold text-plum-900 truncate">' + (b.studentName || '') + '</h3></div>'
+          + '<div class="text-xs text-stone-500 mt-1" dir="ltr">' + (b.phone || '') + '</div></div>'
+          + '<select data-booking-status="' + b.code + '" class="rounded-lg border px-2 py-1.5 text-xs font-bold shrink-0 ' + badge + '">'
+          + statuses.map(st => '<option value="' + st + '"' + (b.status === st ? ' selected' : '') + '>' + st + '</option>').join('')
+          + '</select></div>'
+          + '<div class="text-xs text-stone-600">' + courseName + (groupLabel ? ' • ' + groupLabel : '') + '</div>'
+          + '<div class="grid grid-cols-3 gap-2 text-center bg-cream-50 rounded-xl p-2 border border-cream-200 text-xs">'
+          + '<div><div class="text-stone-400">مدفوع</div><div class="font-bold text-sage-700">' + formatEGP(b.paidAmount) + '</div></div>'
+          + '<div><div class="text-stone-400">الإجمالي</div><div class="font-bold text-plum-900">' + formatEGP(b.totalPrice) + '</div></div>'
+          + '<div><div class="text-stone-400">المتبقي</div><div class="font-bold ' + (rowRemaining > 0 ? 'text-rose-700' : 'text-sage-700') + '">' + (rowRemaining > 0 ? formatEGP(rowRemaining) : 'خالص') + '</div></div>'
+          + '</div>'
+          + '<div class="flex items-center justify-between gap-2 text-xs text-stone-600 flex-wrap">'
+          + '<span class="font-semibold text-plum-900">' + (b.paymentMethod || '') + (b.senderWallet ? ' • محفظة: ' + b.senderWallet : '') + (b.txRef ? ' • مرجع: ' + b.txRef : '') + '</span>'
+          + (b.receiptUrl
+              ? '<a href="' + b.receiptUrl + '" target="_blank" rel="noopener" class="font-bold text-plum-700 underline">الإيصال</a>'
+              : '<span class="text-stone-400">مفيش إيصال</span>')
+          + '</div>'
+          + (b.notes ? '<p class="text-[11px] text-stone-600 bg-white border border-cream-200 rounded-xl p-2">' + b.notes + '</p>' : '')
+          + '<div class="grid grid-cols-4 gap-2 pt-1">'
+          + '<a href="' + waReminderHref + '" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-sage-700 text-white text-[11px] font-bold flex items-center justify-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> واتساب</a>'
+          + '<button type="button" data-booking-edit="' + b.code + '" class="py-2.5 rounded-xl bg-cream-100 text-plum-800 text-[11px] font-bold flex items-center justify-center gap-1"><i data-lucide="pencil" class="w-3.5 h-3.5"></i> تعديل</button>'
+          + '<button type="button" data-booking-pay="' + b.code + '" class="py-2.5 rounded-xl bg-sage-100 text-sage-700 text-[11px] font-bold flex items-center justify-center gap-1"><i data-lucide="banknote" class="w-3.5 h-3.5"></i> سداد</button>'
+          + '<button type="button" data-booking-del="' + b.code + '" class="py-2.5 rounded-xl bg-rose-50 text-rose-700 text-[11px] font-bold flex items-center justify-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> حذف</button>'
+          + '</div></div>';
       }).join('');
 
-      body.querySelectorAll('[data-booking-status]').forEach(sel => {
+      list.querySelectorAll('[data-booking-status]').forEach(sel => {
         sel.addEventListener('change', () => {
           const b = state.bookings.find(x => x.code === sel.dataset.bookingStatus);
           if (!b) return;
@@ -1838,7 +1930,7 @@
           if (next === 'مكتمل') b.paidAmount = b.totalPrice;
           saveState();
           renderAdminBookings();
-          showToast(`تم تحديث حالة الحجز ${b.code} إلى "${next}"`);
+          showToast('تم تحديث حالة الحجز ' + b.code + ' إلى "' + next + '"');
           if (hasEndpoint() && adminKey) {
             apiPost('updateBooking', { key: adminKey, code: b.code, status: b.status, paidAmount: b.paidAmount })
               .then(() => { remoteOnline = true; updateSyncBar(); })
@@ -1846,15 +1938,20 @@
           }
         });
       });
-      body.querySelectorAll('[data-booking-pay]').forEach(btn => {
+      list.querySelectorAll('[data-booking-edit]').forEach(btn => {
+        btn.addEventListener('click', () => openBookingEdit(btn.dataset.bookingEdit));
+      });
+      list.querySelectorAll('[data-booking-pay]').forEach(btn => {
         btn.addEventListener('click', () => {
           const b = state.bookings.find(x => x.code === btn.dataset.bookingPay);
           if (!b) return;
+          if (!window.confirm('أسجل سداد كامل المبلغ (' + formatEGP(b.totalPrice) + ') للحجز ' + b.code + '؟')) return;
           b.paidAmount = b.totalPrice;
           b.status = 'مكتمل';
+          b.remaining = 0;
           saveState();
           renderAdminBookings();
-          showToast(`تم تسجيل سداد كامل المبلغ للحجز ${b.code}`);
+          showToast('تم تسجيل سداد كامل المبلغ للحجز ' + b.code);
           if (hasEndpoint() && adminKey) {
             apiPost('updateBooking', { key: adminKey, code: b.code, status: b.status, paidAmount: b.paidAmount })
               .then(() => { remoteOnline = true; updateSyncBar(); })
@@ -1862,17 +1959,23 @@
           }
         });
       });
-      body.querySelectorAll('[data-booking-del]').forEach(btn => {
+      list.querySelectorAll('[data-booking-del]').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = state.bookings.findIndex(x => x.code === btn.dataset.bookingDel);
           if (idx === -1) return;
           const b = state.bookings[idx];
+          if (!window.confirm('أحذف الحجز ' + b.code + ' نهائياً؟ (هيتشال من الشيت كمان)')) return;
           const grp = getGroup(b.groupId);
           if (grp && b.status !== 'ملغي') grp.enrolled = Math.max(0, grp.enrolled - 1);
           state.bookings.splice(idx, 1);
           saveState();
           renderAdmin();
-          showToast(`تم حذف الحجز ${b.code}`);
+          showToast('تم حذف الحجز ' + b.code);
+          if (hasEndpoint() && adminKey) {
+            apiPost('deleteBooking', { key: adminKey, code: b.code })
+              .then(() => { remoteOnline = true; updateSyncBar(); })
+              .catch(err => { remoteOnline = false; updateSyncBar(); showToast('اتحذف من الشاشة بس — مش من الشيت: ' + (err.message || ''), 'error'); });
+          }
         });
       });
       if (window.lucide) lucide.createIcons();
@@ -1888,7 +1991,13 @@
       });
       const grid = document.getElementById('orders-cards-grid');
       if (!rows.length) {
-        grid.innerHTML = `<div class="md:col-span-2 soft-card rounded-2xl p-8 text-center text-stone-500 text-sm">لا توجد طلبات تفصيل مطابقة</div>`;
+        grid.innerHTML = '<div class="md:col-span-2 soft-card rounded-2xl p-8 text-center text-stone-500 text-sm space-y-3">'
+          + '<div>لا توجد طلبات تفصيل مطابقة</div>'
+          + '<button type="button" id="empty-add-order" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-xs font-bold inline-flex items-center gap-1.5">'
+          + '<i data-lucide="plus" class="w-4 h-4"></i> إضافة طلب تفصيل يدوي</button></div>';
+        const emptyOrderBtn = document.getElementById('empty-add-order');
+        if (emptyOrderBtn) emptyOrderBtn.addEventListener('click', () => switchView('tailoring'));
+        if (window.lucide) lucide.createIcons();
         return;
       }
       grid.innerHTML = rows.map(o => {
@@ -1922,7 +2031,7 @@
             </div>
             ${o.notes ? `<p class="text-xs text-stone-600 bg-white border border-cream-200 rounded-xl p-2.5">${o.notes}</p>` : ''}
             <div class="flex items-center justify-between gap-2 pt-1">
-              <button type="button" data-edit-meas="${o.id}" class="px-3.5 py-1.5 rounded-xl bg-plum-700 text-white text-xs font-bold hover:bg-plum-800">تعديل المقاسات والسعر</button>
+              <button type="button" data-edit-meas="${o.id}" class="px-3.5 py-1.5 rounded-xl bg-plum-700 text-white text-xs font-bold hover:bg-plum-800">تعديل الطلب</button>
               <button type="button" data-del-order="${o.id}" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100">حذف</button>
             </div>
           </div>
@@ -1967,13 +2076,73 @@
       });
       grid.querySelectorAll('[data-del-order]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.orders = state.orders.filter(x => x.id !== btn.dataset.delOrder);
+          const target = state.orders.find(x => x.id === btn.dataset.delOrder);
+          if (!target) return;
+          if (!window.confirm('أحذف طلب ' + target.id + ' (' + target.clientName + ') نهائياً؟')) return;
+          state.orders = state.orders.filter(x => x.id !== target.id);
           saveState();
           renderAdmin();
           showToast('تم حذف طلب التفصيل');
+          if (hasEndpoint() && adminKey) {
+            apiPost('deleteOrder', { key: adminKey, id: target.id })
+              .then(() => { remoteOnline = true; updateSyncBar(); })
+              .catch(err => { remoteOnline = false; updateSyncBar(); showToast('اتحذف من الشاشة بس — مش من الشيت: ' + (err.message || ''), 'error'); });
+          }
         });
       });
       if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAdminCourses() {
+      const grid = document.getElementById('admin-courses-grid');
+      if (!grid) return;
+      grid.innerHTML = state.courses.map(c => {
+        const groups = state.groups.filter(g => g.courseId === c.id);
+        const openSeats = groups.reduce((sum, g) => sum + remainingSeats(g), 0);
+        return '<div class="soft-card rounded-2xl p-5 space-y-3">'
+          + '<div class="flex items-start justify-between gap-2">'
+          + '<div><h3 class="font-extrabold text-plum-900 text-sm">' + (c.title || '') + '</h3>'
+          + '<p class="text-xs text-stone-500 mt-0.5">' + (c.categoryLabel || c.category || '') + ' • ' + (c.level || '') + '</p></div>'
+          + '<button type="button" data-edit-course="' + c.id + '" class="px-3 py-1.5 rounded-xl bg-plum-700 text-white text-xs font-bold flex items-center gap-1.5 shrink-0">'
+          + '<i data-lucide="pencil" class="w-3.5 h-3.5"></i> تعديل</button>'
+          + '</div>'
+          + '<div class="grid grid-cols-2 gap-2 text-xs">'
+          + '<div class="bg-cream-50 border border-cream-200 rounded-xl p-2"><div class="text-stone-500">السعر</div><div class="font-extrabold text-plum-900">' + formatEGP(c.price) + '</div></div>'
+          + '<div class="bg-cream-50 border border-cream-200 rounded-xl p-2"><div class="text-stone-500">العربون</div><div class="font-extrabold text-plum-900">' + formatEGP(c.deposit) + '</div></div>'
+          + '<div class="bg-cream-50 border border-cream-200 rounded-xl p-2"><div class="text-stone-500">المدة</div><div class="font-bold text-plum-900">' + (c.duration || '-') + '</div></div>'
+          + '<div class="bg-cream-50 border border-cream-200 rounded-xl p-2"><div class="text-stone-500">مجموعات / مقاعد</div><div class="font-bold text-plum-900">' + groups.length + ' / ' + openSeats + '</div></div>'
+          + '</div>'
+          + '<div class="pt-2 border-t border-cream-100 space-y-2">'
+          + '<div class="text-[11px] font-bold text-stone-500">مجموعات الكورس (المقاعد والتواريخ):</div>'
+          + (groups.length ? groups.map(g => '<button type="button" data-edit-group="' + g.id + '" class="w-full text-right flex items-center justify-between gap-2 bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-xs">'
+              + '<span class="font-bold text-plum-900">' + (g.label || '') + '</span>'
+              + '<span class="text-stone-500">' + formatDateAr(g.startDate) + ' • متبقي ' + remainingSeats(g) + '</span>'
+              + '</button>').join('') : '<div class="text-xs text-stone-500">مفيش مجموعات — ضيفيها من تبويب «جدول المجموعات».</div>')
+          + '</div></div></div>';
+      }).join('');
+      grid.querySelectorAll('[data-edit-course]').forEach(btn => {
+        btn.addEventListener('click', () => openCourseEdit(btn.dataset.editCourse));
+      });
+      grid.querySelectorAll('[data-edit-group]').forEach(btn => {
+        btn.addEventListener('click', () => openGroupEdit(btn.dataset.editGroup));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openCourseEdit(courseId) {
+      const c = getCourse(courseId);
+      if (!c) return;
+      const form = document.getElementById('course-edit-form');
+      form.courseId.value = c.id;
+      form.title.value = c.title || '';
+      form.category.value = c.category || 'casual';
+      form.level.value = c.level || '';
+      form.duration.value = c.duration || '';
+      form.price.value = Number(c.price) || 0;
+      form.deposit.value = Number(c.deposit) || 0;
+      form.summary.value = c.summary || '';
+      form.syllabus.value = (c.syllabus || []).join('\n');
+      openModal('modal-course-edit');
     }
 
     function renderAdminGroups() {
@@ -2432,6 +2601,7 @@
     document.getElementById('group-form').addEventListener('submit', e => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      if (!window.confirm('أضيف المجموعة «' + String(fd.get('label') || '').trim() + '»؟')) return;
       state.groups.push({
         id: 'g-' + Date.now(),
         courseId: fd.get('courseId'),
@@ -2447,6 +2617,74 @@
       renderAdminGroups();
       showToast('تمت إضافة المجموعة بنجاح');
       pushSettingsToServer();
+    });
+
+    // Edit booking modal
+    function openBookingEdit(code) {
+      const b = state.bookings.find(x => x.code === code);
+      if (!b) return;
+      const form = document.getElementById('booking-edit-form');
+      form.code.value = b.code;
+      form.studentName.value = b.studentName || '';
+      form.phone.value = b.phone || '';
+      form.paidAmount.value = Number(b.paidAmount) || 0;
+      form.status.value = b.status || 'قيد التأكيد';
+      form.notes.value = b.notes || '';
+      document.getElementById('booking-edit-code').textContent = b.code + ' — ' + (b.courseTitle || '');
+      const remaining = Math.max(0, Number(b.totalPrice || 0) - Number(b.paidAmount || 0));
+      document.getElementById('booking-edit-remaining').textContent = 'الإجمالي ' + formatEGP(b.totalPrice) + ' — المتبقي حالياً ' + formatEGP(remaining);
+      openModal('modal-booking-edit');
+    }
+
+    document.getElementById('booking-edit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const b = state.bookings.find(x => x.code === fd.get('code'));
+      if (!b) return;
+      const newPaid = Math.max(0, Number(fd.get('paidAmount')) || 0);
+      if (!window.confirm('أحفظ تعديل الحجز ' + b.code + '؟')) return;
+      b.studentName = String(fd.get('studentName') || '').trim();
+      b.phone = String(fd.get('phone') || '').trim();
+      b.paidAmount = newPaid;
+      b.status = String(fd.get('status') || '');
+      b.notes = String(fd.get('notes') || '').trim();
+      b.remaining = Math.max(0, Number(b.totalPrice || 0) - newPaid);
+      saveState();
+      closeModal('modal-booking-edit');
+      renderAdminBookings();
+      showToast('تم حفظ تعديل الحجز ' + b.code);
+      if (hasEndpoint() && adminKey) {
+        apiPost('updateBooking', {
+          key: adminKey, code: b.code, status: b.status, paidAmount: b.paidAmount,
+          studentName: b.studentName, phone: b.phone, notes: b.notes
+        }).then(() => { remoteOnline = true; updateSyncBar(); })
+          .catch(err => { remoteOnline = false; updateSyncBar(); showToast('التغيير على الشاشة بس — مش في الشيت: ' + (err.message || ''), 'error'); });
+      }
+    });
+
+    // Edit course modal
+    document.getElementById('course-edit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const c = getCourse(fd.get('courseId'));
+      if (!c) return;
+      const newPrice = Number(fd.get('price')) || 0;
+      if (!window.confirm('أحفظ تعديل الكورس؟ السعر الجديد هيظهر لكل الزوار.')) return;
+      c.title = String(fd.get('title') || '').trim();
+      c.category = String(fd.get('category') || 'casual');
+      c.categoryLabel = c.category === 'soiree' ? 'سواريه' : (c.category === 'combo' ? 'دبلومة شاملة' : 'كاجوال');
+      c.level = String(fd.get('level') || '').trim();
+      c.duration = String(fd.get('duration') || '').trim();
+      c.price = newPrice;
+      c.deposit = Number(fd.get('deposit')) || 0;
+      c.summary = String(fd.get('summary') || '').trim();
+      c.syllabus = String(fd.get('syllabus') || '').split('\n').map(x => x.trim()).filter(Boolean);
+      saveState();
+      closeModal('modal-course-edit');
+      renderAdminCourses();
+      renderCourses();
+      pushSettingsToServer();
+      showToast('تم حفظ تعديل الكورس');
     });
 
     // Edit group modal
@@ -2467,6 +2705,7 @@
       const fd = new FormData(e.target);
       const g = getGroup(fd.get('groupId'));
       if (!g) return;
+      if (!window.confirm('أحفظ تعديل المجموعة «' + (g.label || '') + '»؟')) return;
       g.label = String(fd.get('label') || '').trim();
       g.schedule = String(fd.get('schedule') || '').trim();
       g.startDate = String(fd.get('startDate') || '');
@@ -2485,6 +2724,7 @@
       const fd = new FormData(e.target);
       const o = state.orders.find(x => x.id === fd.get('orderId'));
       if (!o) return;
+      if (!window.confirm('أحفظ تعديل طلب ' + o.id + ' (' + o.clientName + ')؟')) return;
       o.measurements = {
         bust: fd.get('bust'),
         waist: fd.get('waist'),
