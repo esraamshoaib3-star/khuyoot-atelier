@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أتيليه وأكاديمية خيوط — تفصيل وحجز كورسات الخياطة</title>
+  <meta name="description" content="أتيليه وأكاديمية خيوط: كورسات خياطة كاجوال وسواريه بحجز أونلاين، وتفصيل خاص بالمقاس مع مواعيد بروفة واضحة." />
+  <meta name="theme-color" content="#653343" />
+  <link rel="canonical" href="https://esraamshoaib3-star.github.io/khuyoot-atelier/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="أتيليه وأكاديمية خيوط" />
+  <meta property="og:title" content="أتيليه وأكاديمية خيوط — كورسات خياطة وتفصيل خاص" />
+  <meta property="og:description" content="كورسات كاجوال وسواريه، وتفصيل خاص بالمقاس. احجزي مكانك أو اطلبي قطعتك أونلاين." />
+  <meta property="og:image" content="https://esraamshoaib3-star.github.io/khuyoot-atelier/img/hero.jpg" />
+  <meta property="og:url" content="https://esraamshoaib3-star.github.io/khuyoot-atelier/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23653343'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='34' fill='%23F8F3EA' text-anchor='middle'%3E%D8%AE%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', '-apple-system', 'Segoe UI', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F8F3EA',
+              200: '#EFE5D4',
+              300: '#E2D0B6',
+            },
+            plum: {
+              600: '#7C4355',
+              700: '#653343',
+              800: '#4F2634',
+              900: '#3B1B26',
+            },
+            gold: {
+              400: '#D4B06A',
+              500: '#B8924A',
+              600: '#9A7736',
+            },
+            sage: {
+              100: '#E6EFEA',
+              700: '#355E4B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background-color: #FDFBF7;
+      color: #2B2123;
+    }
+    .tab-active {
+      background-color: #653343;
+      color: #FDFBF7;
+    }
+    .subtab-active {
+      border-bottom: 2.5px solid #653343;
+      color: #653343;
+      font-weight: 700;
+    }
+    .soft-card {
+      background: #FFFFFF;
+      border: 1px solid #EFE5D4;
+      box-shadow: 0 6px 24px -10px rgba(79, 38, 52, 0.08);
+    }
+    .modal-backdrop {
+      background: rgba(35, 18, 24, 0.55);
+      backdrop-filter: blur(4px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 right-5 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" data-nav="home" class="flex items-center gap-2.5 text-right shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-plum-700 text-cream-50 flex items-center justify-center shadow-sm">
+          <i data-lucide="scissors" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div id="nav-brand-name" class="font-extrabold text-plum-800 text-base sm:text-lg">أتيليه وأكاديمية خيوط</div>
+          <div class="text-[11px] text-stone-500 hidden sm:block">تفصيل خاص • كورسات كاجوال وسواريه</div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-cream-100 p-1 rounded-xl border border-cream-200">
+        <button type="button" data-nav="home" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition">الرئيسية</button>
+        <button type="button" data-nav="courses" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition">الكورسات والحجز</button>
+        <button type="button" data-nav="tailoring" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition">طلب تفصيل خاص</button>
+      </nav>
+
+      <!-- Right Action -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="quick-track-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-cream-300 bg-white text-plum-800 text-xs font-bold hover:bg-cream-100 transition">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          متابعة حجز
+        </button>
+        <button type="button" id="mobile-menu-btn" class="md:hidden p-2 rounded-xl border border-cream-200 bg-white text-plum-800" aria-label="القائمة">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-cream-200 bg-cream-50 px-4 py-3 space-y-1.5">
+      <button type="button" data-nav="home" class="nav-btn-mobile w-full text-right px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2">
+        <i data-lucide="home" class="w-4 h-4"></i> الرئيسية
+      </button>
+      <button type="button" data-nav="courses" class="nav-btn-mobile w-full text-right px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2">
+        <i data-lucide="graduation-cap" class="w-4 h-4"></i> الكورسات والحجز
+      </button>
+      <button type="button" data-nav="tailoring" class="nav-btn-mobile w-full text-right px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4"></i> طلب تفصيل خاص
+      </button>
+      <button type="button" id="mobile-track-btn" class="w-full text-right px-3.5 py-2 rounded-xl text-sm font-semibold text-plum-700 bg-cream-100 flex items-center gap-2">
+        <i data-lucide="search" class="w-4 h-4"></i> متابعة حجز أو طلب برقم الكود
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="view-section">
+      <!-- Hero -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
+        <div class="relative rounded-3xl overflow-hidden shadow-lg border border-cream-200 bg-plum-900">
+          <img src="img/hero.jpg"
+               alt="اتيليه خيوط لتعليم الخياطة والتفصيل"
+               class="w-full h-[380px] sm:h-[440px] lg:h-[480px] object-cover object-center opacity-75" />
+          <div class="absolute inset-0 bg-gradient-to-l from-plum-900/90 via-plum-900/60 to-transparent"></div>
+          <div class="absolute inset-0 flex items-center p-6 sm:p-10 lg:p-14">
+            <div class="max-w-xl text-cream-50 space-y-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/25 border border-gold-400/40 text-cream-100 text-xs font-bold">
+                <i data-lucide="star" class="w-3.5 h-3.5 text-gold-400"></i>
+                مجموعات عملية صغيرة — تطبيق من أول حصة
+              </span>
+              <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-snug">
+                اتعلمي الخياطة من الصفر للاحتراف: <span class="text-gold-400">كاجوال وسواريه</span>
+              </h1>
+              <p class="text-sm sm:text-base text-cream-100/90 leading-relaxed">
+                من الباترون وأخذ المقاسات لحد التقفيل النضيف والتشطيب الأنيق. احجزي مكانك في المجموعة القادمة أو اطلبي تفصيل فستانك الخاص أونلاين بسهولة.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" data-nav="courses" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm shadow transition flex items-center gap-2">
+                  <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                  احجزي كورس الآن
+                </button>
+                <button type="button" data-nav="tailoring" class="px-6 py-3 rounded-xl bg-cream-50/15 hover:bg-cream-50/25 border border-cream-100/40 text-cream-50 font-bold text-sm backdrop-blur transition flex items-center gap-2">
+                  <i data-lucide="ruler" class="w-4 h-4"></i>
+                  اطلبي تفصيل خاص
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Stats Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+          <div class="soft-card rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-cream-100 text-plum-700 flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div id="home-stat-courses" class="text-xl font-extrabold text-plum-800">4</div>
+              <div class="text-xs text-stone-500">مسارات وكورسات متاحة</div>
+            </div>
+          </div>
+          <div class="soft-card rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div id="home-stat-seats" class="text-xl font-extrabold text-plum-800">12</div>
+              <div class="text-xs text-stone-500">مقعد متاح للمجموعات القادمة</div>
+            </div>
+          </div>
+          <div class="soft-card rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xl font-extrabold text-plum-800">+240</div>
+              <div class="text-xs text-stone-500">متدربة تخرجت بنجاح</div>
+            </div>
+          </div>
+          <div class="soft-card rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-rose-50 text-plum-700 flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div id="home-stat-orders" class="text-xl font-extrabold text-plum-800">500 ج</div>
+              <div class="text-xs text-stone-500">أقل عربون لحجز مقعد</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Main Tracks -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-plum-900">تخصصاتنا الأساسية</h2>
+            <p class="text-sm text-stone-600 mt-1">تدريب عملي على ماكينات حديثة مع مجموعات صغيرة عشان كل متدربة تاخد حقها بالكامل</p>
+          </div>
+          <button type="button" data-nav="courses" class="text-sm font-bold text-plum-700 hover:underline flex items-center gap-1 self-start sm:self-auto">
+            عرض كل الكورسات والمواعيد <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="soft-card rounded-3xl overflow-hidden flex flex-col">
+            <img src="img/casual.jpg" alt="كورس الكاجوال" class="w-full h-56 object-cover" />
+            <div class="p-6 flex-1 flex flex-col">
+              <span class="inline-block self-start px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold mb-3">مسار الكاجوال واليومي</span>
+              <h3 class="text-xl font-extrabold text-plum-900 mb-2">أساسيات الخياطة والكاجوال</h3>
+              <p class="text-sm text-stone-600 leading-relaxed mb-4">
+                أخذ المقاسات الصحيحة، رسم الباترون الأساسي، قص وتقفيل البلوزات، القمصان، الجيبات، البنطلون والفساتين الواسعة بتشطيب نظيف.
+              </p>
+              <button type="button" data-filter-courses="casual" class="mt-auto self-start px-5 py-2.5 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-sm font-bold transition">
+                تصفحي كورسات الكاجوال
+              </button>
+            </div>
+          </div>
+
+          <div class="soft-card rounded-3xl overflow-hidden flex flex-col">
+            <img src="img/soiree.jpg" alt="كورس السواريه" class="w-full h-56 object-cover" />
+            <div class="p-6 flex-1 flex flex-col">
+              <span class="inline-block self-start px-3 py-1 rounded-full bg-amber-50 text-gold-600 text-xs font-bold mb-3">مسار السواريه والكوتور</span>
+              <h3 class="text-xl font-extrabold text-plum-900 mb-2">احتراف فساتين السواريه والتشكيل</h3>
+              <p class="text-sm text-stone-600 leading-relaxed mb-4">
+                التعامل مع أقمشة الساتان والتل والدانتيل، الكورساج والبنس، تركيب السوستة السحرية والبطانات الداخلية، والتشكيل على المانيكان.
+              </p>
+              <button type="button" data-filter-courses="soiree" class="mt-auto self-start px-5 py-2.5 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-sm font-bold transition">
+                تصفحي كورسات السواريه
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="bg-cream-100/70 border-y border-cream-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl font-extrabold text-plum-900 text-center mb-8">إزاي تحجزي مكانك أو تطلبي تفصيل في 3 خطوات؟</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-cream-200 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-plum-700 text-cream-50 font-extrabold text-lg flex items-center justify-center mx-auto mb-3">1</div>
+              <h3 class="font-bold text-plum-900 mb-1.5">اختاري الكورس والمجموعة</h3>
+              <p class="text-sm text-stone-600">تصفحي المنهج والمواعيد وشوفي الأماكن الفاضية في كل مجموعة كاجوال أو سواريه.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-cream-200 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-plum-700 text-cream-50 font-extrabold text-lg flex items-center justify-center mx-auto mb-3">2</div>
+              <h3 class="font-bold text-plum-900 mb-1.5">سجلي بياناتك واستلمي الكود</h3>
+              <p class="text-sm text-stone-600">اختاري طريقة دفع العربون (فودافون كاش أو انستاباي أو في الأتيليه) ويطلعلك كود حجز فوري.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-cream-200 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-plum-700 text-cream-50 font-extrabold text-lg flex items-center justify-center mx-auto mb-3">3</div>
+              <h3 class="font-bold text-plum-900 mb-1.5">تابعي حجزك وابدئي</h3>
+              <p class="text-sm text-stone-600">الحجز بيوصلك فوراً، وتقدري تتابعي حالته بالكود أو تبعتي تأكيد عبر واتساب.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-extrabold text-plum-900 mb-6">آراء المتدربات والعميلات</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="soft-card rounded-2xl p-5">
+            <div class="flex items-center gap-1 text-gold-500 mb-2">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed mb-3">"مكنتش أعرف أمسك المقص خالص، بعد كورس الكاجوال قدرت أقص وأقفل دريس كامل وبلوزة لنفسي بتشطيب تحفة."</p>
+            <div class="text-xs font-bold text-plum-800">مريم محمود — خريجة كورس الكاجوال</div>
+          </div>
+          <div class="soft-card rounded-2xl p-5">
+            <div class="flex items-center gap-1 text-gold-500 mb-2">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed mb-3">"كورس السواريه فرق معايا في شغلي جداً، خاصة الكورساج وتثبيت الدانتيل والبطانة. شرح مبسط ومجموعات هادية."</p>
+            <div class="text-xs font-bold text-plum-800">ندى سمير — خريجة كورس السواريه</div>
+          </div>
+          <div class="soft-card rounded-2xl p-5">
+            <div class="flex items-center gap-1 text-gold-500 mb-2">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed mb-3">"فصلت عندهم فستان خطوبتي وسهولة الحجز والمتابعة خلتني مطمنة لحد يوم البروفة. المقاس مظبوط بالملي."</p>
+            <div class="text-xs font-bold text-plum-800">هاجر عبدالرحمن — عميلة تفصيل سواريه</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: COURSES ==================== -->
+    <section id="view-courses" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-plum-900">كورسات تعلم الخياطة</h1>
+            <p class="text-sm text-stone-600 mt-1">اختاري الكورس المناسب لمستواكي واحجزي مكانك في المجموعة القادمة قبل اكتمال العدد.</p>
+          </div>
+          <div id="course-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-cat="all" class="filter-chip px-4 py-2 rounded-xl text-xs font-bold border border-cream-300 bg-plum-700 text-white">الكل</button>
+            <button type="button" data-cat="casual" class="filter-chip px-4 py-2 rounded-xl text-xs font-bold border border-cream-300 bg-white text-plum-800">كاجوال</button>
+            <button type="button" data-cat="soiree" class="filter-chip px-4 py-2 rounded-xl text-xs font-bold border border-cream-300 bg-white text-plum-800">سواريه</button>
+            <button type="button" data-cat="combo" class="filter-chip px-4 py-2 rounded-xl text-xs font-bold border border-cream-300 bg-white text-plum-800">دبلومة شاملة</button>
+          </div>
+        </div>
+
+        <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: TAILORING ==================== -->
+    <section id="view-tailoring" class="view-section hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-6">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-plum-900">طلب تفصيل خاص</h1>
+          <p class="text-sm text-stone-600 mt-1">ابعتي تفاصيل الموديل وميعاد التسليم اللي محتاجاه (ومقاساتك لو متوفرة)، وهيتسجل فوراً في جدول الأتيليه.</p>
+        </div>
+
+        <form id="tailoring-form" class="soft-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-plum-900 mb-1.5">الاسم بالكامل *</label>
+              <input name="clientName" required type="text" placeholder="مثال: سارة علي محمد" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-plum-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum-900 mb-1.5">رقم الموبايل / واتساب *</label>
+              <input name="phone" required type="tel" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-plum-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum-900 mb-1.5">نوع القطعة *</label>
+              <select name="itemType" required class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-plum-600">
+                <option value="فستان سواريه">فستان سواريه</option>
+                <option value="فستان خطوبة / كتب كتاب">فستان خطوبة / كتب كتاب</option>
+                <option value="دريس كاجوال">دريس كاجوال / واسع</option>
+                <option value="طقم كاجوال (بلوزة + بنطلون/جيبة)">طقم كاجوال (بلوزة + بنطلون/جيبة)</option>
+                <option value="بليزر / جاكيت">بليزر / جاكيت</option>
+                <option value="تعديل أو تصليح فستان">تعديل أو تصليح فستان</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum-900 mb-1.5">تاريخ التسليم المطلوب *</label>
+              <input name="dueDate" required type="date" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-plum-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum-900 mb-1.5">حالة القماش</label>
+              <select name="fabricStatus" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-plum-600">
+                <option value="معايا القماش">معايا القماش بالفعل</option>
+                <option value="محتاجة مساعدة في اختيار وشراء القماش">محتاجة مساعدة في اختيار وشراء القماش</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-plum-900 mb-1.5">الميزانية التقديرية (جنيه)</label>
+              <input name="estimatedPrice" type="number" min="0" step="50" placeholder="مثال: 1500" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-plum-600" />
+            </div>
+          </div>
+
+          <div class="border-t border-cream-200 pt-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-plum-900">المقاسات بالسنتيمتر (اختياري — ممكن تتاخد في الأتيليه)</h3>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-600 mb-1">محيط الصدر</label>
+                <input name="bust" type="number" placeholder="94" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-600 mb-1">محيط الوسط</label>
+                <input name="waist" type="number" placeholder="76" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-600 mb-1">محيط الأرداف</label>
+                <input name="hips" type="number" placeholder="102" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-600 mb-1">عرض الكتف</label>
+                <input name="shoulder" type="number" placeholder="40" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-600 mb-1">طول الكم</label>
+                <input name="sleeve" type="number" placeholder="60" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-600 mb-1">الطول الكلي</label>
+                <input name="length" type="number" placeholder="145" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2 text-sm" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">تفاصيل الموديل واللون أو أي ملاحظات</label>
+            <textarea name="notes" rows="3" placeholder="اكتبي وصف الموديل، نوع القماش (ساتان، كتان، دانتيل...)، أو تفاصيل البروفة..." class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-plum-600"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <p class="text-xs text-stone-500">سيتم تأكيد السعر النهائي وموعد أخذ المقاسات والبروفة عبر واتساب.</p>
+            <button type="submit" class="px-7 py-3 rounded-xl bg-plum-700 hover:bg-plum-800 text-white font-bold text-sm shadow transition flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              إرسال طلب التفصيل
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ADMIN SYSTEM ==================== -->
+    <!-- ==================== VIEW: ADMIN LOCK ==================== -->
+    <section id="view-adminlock" class="view-section hidden">
+      <div class="max-w-md mx-auto px-4 py-16">
+        <div class="soft-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-plum-700 text-cream-50 flex items-center justify-center shrink-0">
+              <i data-lucide="lock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h1 class="font-extrabold text-plum-900 text-lg">لوحة إدارة الأتيليه</h1>
+              <p class="text-xs text-stone-500">الدخول بكلمة سر المسؤولة بس</p>
+            </div>
+          </div>
+          <form id="admin-login-form" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-plum-900 mb-1.5" for="admin-password-input">كلمة السر</label>
+              <input id="admin-password-input" name="password" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+            </div>
+            <p id="admin-login-error" class="hidden text-xs font-bold text-rose-700"></p>
+            <button type="submit" class="w-full py-3 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-sm font-bold">دخول</button>
+          </form>
+          <p class="text-[11px] text-stone-500 leading-relaxed">الصفحة دي للمسؤولة بس. لو انتي زائرة وعايزة تحجزي كورس أو تطلبي تفصيل، ارجعي <button type="button" data-nav="courses" class="underline font-bold text-plum-800">للكورسات</button> أو <button type="button" data-nav="tailoring" class="underline font-bold text-plum-800">لطلب التفصيل</button>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- Admin Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h1 class="text-2xl font-extrabold text-plum-900 flex items-center gap-2">
+              <i data-lucide="layout-dashboard" class="w-6 h-6 text-plum-700"></i>
+              لوحة إدارة الأتيليه والأكاديمية
+            </h1>
+            <p class="text-xs sm:text-sm text-stone-600 mt-0.5">إدارة حجوزات الكورسات، طلبات التفصيل والقياسات، المجموعات، والمصروفات والأرباح في مكان واحد.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="admin-new-booking-btn" class="px-3.5 py-2 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> حجز كورس يدوي
+            </button>
+            <button type="button" id="admin-new-order-btn" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> طلب تفصيل يدوي
+            </button>
+            <button type="button" id="admin-logout-btn" class="px-3.5 py-2 rounded-xl border border-cream-300 bg-white text-plum-800 text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="log-out" class="w-4 h-4"></i> خروج
+            </button>
+          </div>
+        </div>
+        <div id="admin-sync-bar" class="mb-4"></div>
+
+        <!-- Admin Sub-Tabs -->
+        <div class="flex items-center gap-2 sm:gap-5 border-b border-cream-200 overflow-x-auto no-scrollbar mb-6">
+          <button type="button" data-admin-tab="overview" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap subtab-active">نظرة عامة</button>
+          <button type="button" data-admin-tab="bookings" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">حجوزات الكورسات (<span id="badge-bookings-count">0</span>)</button>
+          <button type="button" data-admin-tab="orders" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">طلبات التفصيل والقياسات (<span id="badge-orders-count">0</span>)</button>
+          <button type="button" data-admin-tab="groups" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">جدول المجموعات</button>
+          <button type="button" data-admin-tab="finance" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">المصروفات والأرباح</button>
+          <button type="button" data-admin-tab="settings" class="admin-tab-btn py-2.5 px-1 text-sm whitespace-nowrap text-stone-600">الإعدادات</button>
+        </div>
+
+        <!-- Admin Tab 1: Overview -->
+        <div id="admin-panel-overview" class="admin-panel space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpi-grid"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="soft-card rounded-2xl p-5">
+              <h3 class="font-bold text-plum-900 mb-4 text-sm">الإيرادات والمصروفات (جنيه)</h3>
+              <div class="relative h-72">
+                <canvas id="revenue-chart"></canvas>
+              </div>
+            </div>
+            <div class="soft-card rounded-2xl p-5">
+              <h3 class="font-bold text-plum-900 mb-4 text-sm">توزيع حجوزات الكورسات وطلبات التفصيل</h3>
+              <div class="relative h-72">
+                <canvas id="distribution-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Course Bookings -->
+        <div id="admin-panel-bookings" class="admin-panel hidden space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+              <input id="bookings-search" type="text" placeholder="ابحثي بالاسم، الموبايل، أو كود الحجز..." class="w-full rounded-xl border border-cream-300 bg-white pr-9 pl-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-plum-600" />
+            </div>
+            <select id="bookings-status-filter" class="rounded-xl border border-cream-300 bg-white px-3.5 py-2 text-sm font-semibold text-plum-900">
+              <option value="all">كل الحالات</option>
+              <option value="قيد التأكيد">قيد التأكيد</option>
+              <option value="بانتظار مراجعة التحويل">بانتظار مراجعة التحويل</option>
+              <option value="مؤكد">مؤكد (تم دفع العربون)</option>
+              <option value="مكتمل">مكتمل الدفع</option>
+              <option value="ملغي">ملغي</option>
+            </select>
+          </div>
+          <div class="soft-card rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-right">
+                <thead class="bg-cream-100 text-plum-900 text-xs font-bold border-b border-cream-200">
+                  <tr>
+                    <th class="p-3.5 whitespace-nowrap">الكود</th>
+                    <th class="p-3.5 whitespace-nowrap">المتدربة</th>
+                    <th class="p-3.5 whitespace-nowrap">الكورس / المجموعة</th>
+                    <th class="p-3.5 whitespace-nowrap">المدفوع / الإجمالي</th>
+                    <th class="p-3.5 whitespace-nowrap">طريقة الدفع</th>
+                    <th class="p-3.5 whitespace-nowrap">الحالة</th>
+                    <th class="p-3.5 whitespace-nowrap">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-table-body" class="divide-y divide-cream-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Custom Tailoring Orders & Measurements -->
+        <div id="admin-panel-orders" class="admin-panel hidden space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+              <input id="orders-search" type="text" placeholder="ابحثي باسم العميلة، الموبايل، أو نوع الفستان..." class="w-full rounded-xl border border-cream-300 bg-white pr-9 pl-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-plum-600" />
+            </div>
+            <select id="orders-status-filter" class="rounded-xl border border-cream-300 bg-white px-3.5 py-2 text-sm font-semibold text-plum-900">
+              <option value="all">كل المراحل</option>
+              <option value="طلب جديد">طلب جديد</option>
+              <option value="أخذ المقاسات">أخذ المقاسات</option>
+              <option value="تحت القص والخياطة">تحت القص والخياطة</option>
+              <option value="موعد بروفة">موعد بروفة</option>
+              <option value="جاهز للتسليم">جاهز للتسليم</option>
+              <option value="تم التسليم">تم التسليم</option>
+            </select>
+          </div>
+          <div id="orders-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Admin Tab 4: Groups Schedule -->
+        <div id="admin-panel-groups" class="admin-panel hidden space-y-5">
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-stone-600">عدلي سعة كل مجموعة أو أضيفي مجموعة جديدة وتظهر فوراً في صفحة الحجز.</p>
+            <button type="button" id="open-add-group-btn" class="px-4 py-2 rounded-xl bg-plum-700 text-white text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> إضافة مجموعة جديدة
+            </button>
+          </div>
+          <div id="admin-groups-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Admin Tab 5: Finance & Expenses -->
+        <div id="admin-panel-finance" class="admin-panel hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="finance-summary-cards"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <form id="expense-form" class="soft-card rounded-2xl p-5 space-y-3 h-fit">
+              <h3 class="font-bold text-plum-900 text-sm">تسجيل مصروف جديد</h3>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">البند *</label>
+                <input name="title" required type="text" placeholder="مثال: شراء قماش ساتان، خيوط، صيانة..." class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">التصنيف</label>
+                <select name="category" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm">
+                  <option value="خامات وأقمشة">خامات وأقمشة</option>
+                  <option value="أدوات وماكينات">أدوات وماكينات</option>
+                  <option value="إيجار ومرافق">إيجار ومرافق</option>
+                  <option value="تسويق وإعلانات">تسويق وإعلانات</option>
+                  <option value="نثريات">نثريات</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">المبلغ (جنيه) *</label>
+                <input name="amount" required type="number" min="1" placeholder="500" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-sm font-bold">إضافة المصروف</button>
+            </form>
+
+            <div class="lg:col-span-2 soft-card rounded-2xl overflow-hidden">
+              <div class="p-4 border-b border-cream-200 font-bold text-plum-900 text-sm">سجل المصروفات</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-right">
+                  <thead class="bg-cream-100 text-xs font-bold text-plum-900 border-b border-cream-200">
+                    <tr>
+                      <th class="p-3">التاريخ</th>
+                      <th class="p-3">البند</th>
+                      <th class="p-3">التصنيف</th>
+                      <th class="p-3">المبلغ</th>
+                      <th class="p-3">حذف</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expenses-table-body" class="divide-y divide-cream-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 6: Settings -->
+        <div id="admin-panel-settings" class="admin-panel hidden">
+          <form id="settings-form" class="soft-card rounded-2xl p-6 max-w-2xl space-y-4">
+            <h3 class="font-extrabold text-plum-900 text-base">إعدادات الأتيليه وبيانات الدفع</h3>
+            <div class="rounded-xl bg-amber-50 border border-gold-400/50 p-3 text-xs text-plum-900 leading-relaxed">
+              <strong>تفعيل رقم فودافون كاش والواتساب:</strong> بمجرد ما يكون معاك الأرقام الحقيقية، اكتبهم هنا واضغط <strong>حفظ الإعدادات</strong> وهيتحدثوا تلقائياً في شاشة الحجز، زر نسخ الرقم، ورابط إرسال الإيصال على واتساب.
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-plum-900 mb-1">اسم الأتيليه / البراند</label>
+                <input name="brandName" type="text" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum-900 mb-1">اسم المسؤولة / المدربة</label>
+                <input name="ownerName" type="text" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum-900 mb-1">رقم واتساب الحجوزات</label>
+                <input name="whatsapp" type="tel" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum-900 mb-1">العنوان</label>
+                <input name="address" type="text" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum-900 mb-1">رقم فودافون كاش للعربون</label>
+                <input name="vodafoneCash" type="tel" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-plum-900 mb-1">حساب InstaPay</label>
+                <input name="instapay" type="text" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-sm font-bold">حفظ الإعدادات</button>
+              <button type="button" id="export-data-btn" class="px-4 py-2.5 rounded-xl border border-cream-300 bg-white text-plum-800 text-sm font-bold hover:bg-cream-100">تصدير نسخة احتياطية (JSON)</button>
+              <button type="button" id="reset-demo-btn" class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-sm font-bold hover:bg-rose-100">إعادة ضبط البيانات التجريبية</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cream-200 bg-cream-100/70 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-600">
+      <div>
+        <span id="footer-brand" class="font-bold text-plum-800">أتيليه وأكاديمية خيوط</span> —
+        <span id="footer-address">شربين، الدقهلية</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="footer-phone">واتساب: 01001234567</span>
+        <span class="text-cream-300">|</span>
+        <span>حجز مباشر لكورسات الكاجوال والسواريه</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal: Course Booking -->
+  <div id="modal-booking" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200">
+      <div class="p-5 border-b border-cream-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-plum-900 text-lg">حجز مكان في الكورس</h3>
+          <p id="booking-modal-course-title" class="text-xs text-stone-500 mt-0.5"></p>
+        </div>
+        <button type="button" data-close-modal="modal-booking" class="p-1.5 rounded-lg hover:bg-cream-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="booking-form" class="p-5 space-y-4">
+        <input type="hidden" name="courseId" />
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1.5">اختاري المجموعة والموعد *</label>
+          <select name="groupId" id="booking-group-select" required class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">اسم المتدربة *</label>
+            <input name="studentName" required type="text" placeholder="مثال: آية حسن" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">رقم الموبايل / واتساب *</label>
+            <input name="phone" required type="tel" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">طريقة دفع العربون</label>
+            <select name="paymentMethod" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm">
+              <option value="فودافون كاش">فودافون كاش</option>
+              <option value="InstaPay">InstaPay</option>
+              <option value="دفع نقدي في الأتيليه">دفع نقدي في الأتيليه</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1.5">مبلغ العربون المبدئي (جنيه)</label>
+            <input name="paidAmount" id="booking-paid-input" type="number" min="0" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+        <div id="booking-payment-hint" class="rounded-2xl bg-cream-100 border border-cream-300 p-3.5 text-xs text-plum-900 leading-relaxed space-y-2"></div>
+        <div id="booking-transfer-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-rose-50/50 border border-cream-200 rounded-2xl p-3">
+          <div>
+            <label class="block text-[11px] font-bold text-plum-900 mb-1">رقم المحفظة المحوّل منها (اختياري)</label>
+            <input name="senderWallet" type="tel" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-plum-900 mb-1">رقم العملية / المرجع (اختياري)</label>
+            <input name="txRef" type="text" placeholder="مثال: 94820173" class="w-full rounded-xl border border-cream-300 bg-white px-3 py-2 text-sm" />
+          </div>
+          <p class="sm:col-span-2 text-[11px] text-stone-600">بعد التحويل اكتبي البيانات دي (لو متوفرة) عشان الإدارة تراجع التحويل وتأكد مكانك بسرعة.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1.5">ملاحظات أو مستوى الخبرة الحالي</label>
+          <textarea name="notes" rows="2" placeholder="مثال: مبتدئة من الصفر / عندي ماكينة منزلية..." class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-plum-700 hover:bg-plum-800 text-white font-bold text-sm transition">
+          تأكيد الحجز وإصدار كود الحجز
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Syllabus -->
+  <div id="modal-syllabus" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-cream-200">
+      <div class="p-5 border-b border-cream-200 flex items-center justify-between">
+        <h3 id="syllabus-title" class="font-extrabold text-plum-900 text-lg">تفاصيل المنهج</h3>
+        <button type="button" data-close-modal="modal-syllabus" class="p-1.5 rounded-lg hover:bg-cream-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="syllabus-content" class="p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Track Booking / Order -->
+  <div id="modal-track" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-cream-200">
+      <div class="p-5 border-b border-cream-200 flex items-center justify-between">
+        <h3 class="font-extrabold text-plum-900 text-base">متابعة حجز كورس أو طلب تفصيل</h3>
+        <button type="button" data-close-modal="modal-track" class="p-1.5 rounded-lg hover:bg-cream-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <form id="track-form" class="flex gap-2">
+          <input id="track-input" type="text" required placeholder="أدخلي الكود (مثال: KH-101) أو رقم الموبايل" class="flex-1 rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-plum-700 text-white text-sm font-bold">بحث</button>
+        </form>
+        <div id="track-result" class="text-sm"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Success Receipt -->
+  <div id="modal-receipt" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-cream-200 p-6 text-center space-y-4">
+      <div id="receipt-icon-wrap" class="w-14 h-14 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center mx-auto">
+        <i id="receipt-icon" data-lucide="check-circle-2" class="w-8 h-8"></i>
+      </div>
+      <div>
+        <h3 class="text-xl font-extrabold text-plum-900" id="receipt-heading">تم تسجيل حجزك بنجاح!</h3>
+        <p id="receipt-subtitle" class="text-xs text-stone-500 mt-1">احتفظي بالكود لمتابعة حالة الحجز أو عند الحضور</p>
+      </div>
+      <div id="receipt-details" class="rounded-2xl bg-cream-50 border border-cream-200 p-4 text-right text-sm space-y-1.5"></div>
+      <div class="flex flex-col gap-2">
+        <a id="receipt-whatsapp-link" href="https://wa.me/201001234567" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-sage-700 hover:opacity-95 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> إرسال الإيصال عبر واتساب
+        </a>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="button" id="receipt-copy-btn" class="flex-1 py-2.5 rounded-xl bg-plum-700 text-white text-sm font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-4 h-4"></i> نسخ رسالة التأكيد
+          </button>
+          <button type="button" data-close-modal="modal-receipt" class="flex-1 py-2.5 rounded-xl border border-cream-300 bg-white text-plum-800 text-sm font-bold">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add/Edit Group -->
+  <div id="modal-group" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-cream-200">
+      <div class="p-5 border-b border-cream-200 flex items-center justify-between">
+        <h3 class="font-extrabold text-plum-900 text-base">إضافة مجموعة جديدة</h3>
+        <button type="button" data-close-modal="modal-group" class="p-1.5 rounded-lg hover:bg-cream-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="group-form" class="p-5 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1">الكورس *</label>
+          <select name="courseId" id="group-course-select" required class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1">اسم المجموعة *</label>
+          <input name="label" required type="text" placeholder="مثال: مجموعة يناير المسائية" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-plum-900 mb-1">الأيام والمواعيد *</label>
+          <input name="schedule" required type="text" placeholder="الأحد والثلاثاء — 5:00 م" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1">تاريخ البدء *</label>
+            <input name="startDate" required type="date" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-plum-900 mb-1">إجمالي المقاعد *</label>
+            <input name="capacity" required type="number" min="1" max="30" value="8" class="w-full rounded-xl border border-cream-300 bg-cream-50 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-sm font-bold mt-2">حفظ المجموعة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Measurements -->
+  <div id="modal-measurements" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-cream-200">
+      <div class="p-5 border-b border-cream-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-plum-900 text-base">تحديث المقاسات والسعر</h3>
+          <p id="meas-client-title" class="text-xs text-stone-500"></p>
+        </div>
+        <button type="button" data-close-modal="modal-measurements" class="p-1.5 rounded-lg hover:bg-cream-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="measurements-form" class="p-5 space-y-4">
+        <input type="hidden" name="orderId" />
+        <div class="grid grid-cols-3 gap-2.5">
+          <div><label class="block text-[11px] font-bold mb-1">الصدر</label><input name="bust" type="number" class="w-full rounded-xl border border-cream-300 px-2.5 py-1.5 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold mb-1">الوسط</label><input name="waist" type="number" class="w-full rounded-xl border border-cream-300 px-2.5 py-1.5 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold mb-1">الأرداف</label><input name="hips" type="number" class="w-full rounded-xl border border-cream-300 px-2.5 py-1.5 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold mb-1">الكتف</label><input name="shoulder" type="number" class="w-full rounded-xl border border-cream-300 px-2.5 py-1.5 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold mb-1">طول الكم</label><input name="sleeve" type="number" class="w-full rounded-xl border border-cream-300 px-2.5 py-1.5 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold mb-1">الطول الكلي</label><input name="length" type="number" class="w-full rounded-xl border border-cream-300 px-2.5 py-1.5 text-sm" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-cream-200">
+          <div><label class="block text-xs font-bold mb-1">إجمالي السعر (ج)</label><input name="estimatedPrice" type="number" class="w-full rounded-xl border border-cream-300 px-3 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-bold mb-1">العربون المدفوع (ج)</label><input name="paidAmount" type="number" class="w-full rounded-xl border border-cream-300 px-3 py-2 text-sm" /></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">ملاحظات البروفة</label>
+          <textarea name="notes" rows="2" class="w-full rounded-xl border border-cream-300 px-3 py-2 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-plum-700 text-white text-sm font-bold">حفظ التعديلات</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    const STORAGE_KEY = 'khuyoot_atelier_v1';
+
+    const IMG_HERO = "img/hero.jpg";
+    const IMG_CASUAL = "img/casual.jpg";
+    const IMG_SOIREE = "img/soiree.jpg";
+
+    const DEFAULT_STATE = {
+      settings: {
+        brandName: 'أتيليه وأكاديمية خيوط',
+        ownerName: 'أستاذة أميرة',
+        whatsapp: '01001234567',
+        address: 'شربين، الدقهلية',
+        vodafoneCash: '01001234567',
+        instapay: 'khuyoot.atelier@instapay'
+      },
+      courses: [
+        {
+          id: 'c-casual-1',
+          category: 'casual',
+          categoryLabel: 'كاجوال',
+          title: 'كورس أساسيات الخياطة والكاجوال (للمبتدئات)',
+          level: 'مبتدئ من الصفر',
+          duration: '6 أسابيع (12 حصة عملية)',
+          price: 2200,
+          deposit: 500,
+          image: IMG_CASUAL,
+          summary: 'ابدئي من الصفر: استخدام الماكينة، أخذ المقاسات، الباترون الأساسي، وتقفيل قطع كاجوال كاملة.',
+          syllabus: [
+            'التعرف على الماكينة وأنواع الغرز والأقمشة والإبر',
+            'أخذ المقاسات الصحيحة بدقة وعمل جدول مقاسات شخصي',
+            'رسم الباترون الأساسي للكورساج والكم والجيبة',
+            'تنفيذ بلوزة كاجوال بأزرار وكولة نضيفة',
+            'تنفيذ جيبة كلوش أو إيه لاين وسوستة مخفية',
+            'تنفيذ دريس كاجوال واسع بتشطيب الأوفر والبييه'
+          ]
+        },
+        {
+          id: 'c-casual-2',
+          category: 'casual',
+          categoryLabel: 'كاجوال',
+          title: 'ورشة البناطيل والقمصان والجاكيت الكاجوال',
+          level: 'مستوى متوسط',
+          duration: '4 أسابيع (8 حصص عملية)',
+          price: 1900,
+          deposit: 400,
+          image: IMG_CASUAL,
+          summary: 'تخصص عملي في الباترون المريح للبنطلون الوايد ليج، القميص الأوفر سايز، والجاكيت المبطن.',
+          syllabus: [
+            'باترون البنطلون الوايد ليج والكلاسيك وضبط الحجر',
+            'تركيب السوستة والجيوب الجانبية والكمر',
+            'تفاصيل القميص الأوفر سايز (الأسورة، الكولة، المرد)',
+            'قص وتقفيل بليزر أو كارديجان ببطانة داخلية نضيفة'
+          ]
+        },
+        {
+          id: 'c-soiree-1',
+          category: 'soiree',
+          categoryLabel: 'سواريه',
+          title: 'كورس فساتين السواريه والتشكيل الأساسي',
+          level: 'مستوى متوسط — متقدم',
+          duration: '8 أسابيع (16 حصة عملية)',
+          price: 3800,
+          deposit: 800,
+          image: IMG_SOIREE,
+          summary: 'احتراف فساتين السهرة: التعامل مع الساتان والتل والدانتيل، الكورساج، البطانات، والتشطيب الراقى.',
+          syllabus: [
+            'أنواع أقمشة السواريه (ساتان، تفتا، تل، دانتيل) وحساب الأمتار',
+            'رسم الكورساج وتفريغ البنس لقصات الفساتين',
+            'تنفيذ فستان سواريه مبطن بالكامل بسوستة سحرية غير مرئية',
+            'أساسيات التشكيل (الدرابينج) والكشكشة على المانيكان',
+            'تثبيت الدانتيل والجوبير يدوياً باحترافية',
+            'تشطيب الذيول والجيبون الداخلي (التل) للفساتين المنفوشة'
+          ]
+        },
+        {
+          id: 'c-combo-1',
+          category: 'combo',
+          categoryLabel: 'دبلومة شاملة',
+          title: 'الدبلومة الشاملة (كاجوال + سواريه + مشروع خاص)',
+          level: 'من الصفر للاحتراف',
+          duration: '12 أسبوع (24 حصة عملية)',
+          price: 5400,
+          deposit: 1000,
+          image: IMG_HERO,
+          summary: 'مسار كامل لتأسيس مشروعك الخاص: كاجوال، سواريه، تسعير القطع، التعامل مع العميلات، وشهادة إتمام.',
+          syllabus: [
+            'كل محاور كورس الأساسيات والكاجوال العملي',
+            'كل محاور كورس فساتين السواريه والبطانات والدرابينج',
+            'إزاي تاخدي أوردرات تفصيل وتسعري شغلك بربح مضمون',
+            'إدارة البروفات والتعديلات ومشروع تخرج كامل'
+          ]
+        }
+      ],
+      groups: [
+        { id: 'g-1', courseId: 'c-casual-1', label: 'مجموعة يناير الصباحية', schedule: 'السبت والاثنين — 11:00 ص', startDate: '2027-01-09', capacity: 8, enrolled: 5 },
+        { id: 'g-2', courseId: 'c-casual-1', label: 'مجموعة يناير المسائية', schedule: 'الأحد والثلاثاء — 5:30 م', startDate: '2027-01-10', capacity: 8, enrolled: 6 },
+        { id: 'g-3', courseId: 'c-casual-2', label: 'ورشة نهاية الأسبوع', schedule: 'الخميس والجمعة — 2:00 م', startDate: '2027-01-14', capacity: 6, enrolled: 3 },
+        { id: 'g-4', courseId: 'c-soiree-1', label: 'دفعة السواريه (رقم 12)', schedule: 'الاثنين والأربعاء — 4:00 م', startDate: '2027-01-11', capacity: 6, enrolled: 4 },
+        { id: 'g-5', courseId: 'c-combo-1', label: 'الدبلومة الشاملة المكثفة', schedule: 'السبت والثلاثاء — 1:00 م', startDate: '2027-01-16', capacity: 6, enrolled: 3 }
+      ],
+      bookings: [],
+      orders: [],
+      expenses: []
+    };
+
+    let state = loadState();
+    let currentView = 'home';
+    let currentCourseFilter = 'all';
+    let currentAdminTab = 'overview';
+    let revenueChart = null;
+    let distChart = null;
+    let lastReceiptCopyText = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.courses && parsed.groups && parsed.settings) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // ==================== CONFIG + REMOTE SYNC (Google Sheet) ====================
+    const CFG = Object.assign({ endpoint: '', adminHash: '' }, window.KHUYOOT_CONFIG || {});
+    try {
+      const epOverride = localStorage.getItem('khuyoot_endpoint_override');
+      if (epOverride) CFG.endpoint = epOverride;
+    } catch (e) {}
+
+    let adminKey = '';
+    let remoteOnline = false;
+    let syncTimer = null;
+
+    function hasEndpoint() {
+      return Boolean(CFG.endpoint && CFG.endpoint.length > 20);
+    }
+
+    function apiGetUrl(params) {
+      const sep = CFG.endpoint.indexOf('?') === -1 ? '?' : '&';
+      return CFG.endpoint + sep + new URLSearchParams(params).toString();
+    }
+
+    async function apiGet(params) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      try {
+        const res = await fetch(apiGetUrl(params), { method: 'GET', redirect: 'follow', cache: 'no-store', signal: ctrl.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.ok === false) throw new Error(data.error || 'رفض السيرفر الطلب');
+        return data;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function apiPost(action, payload) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      try {
+        const res = await fetch(CFG.endpoint, {
+          method: 'POST',
+          redirect: 'follow',
+          signal: ctrl.signal,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.ok === false) throw new Error(data.error || 'رفض السيرفر الطلب');
+        return data;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function sha256Hex(text) {
+      const bytes = new TextEncoder().encode(text);
+      const digest = await crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function applyRemoteSettings(settings) {
+      if (!settings) return;
+      ['brandName', 'ownerName', 'whatsapp', 'address', 'vodafoneCash', 'instapay'].forEach(key => {
+        if (typeof settings[key] === 'string' && settings[key].trim() !== '') state.settings[key] = settings[key];
+      });
+      if (Array.isArray(settings.groups) && settings.groups.length) {
+        state.groups = settings.groups.map(g => Object.assign({}, g, {
+          enrolled: Number(g.enrolled) || 0,
+          capacity: Number(g.capacity) || 8
+        }));
+      }
+      saveState();
+      updateBrandUI();
+    }
+
+    async function loadPublicSettings() {
+      if (!hasEndpoint()) return false;
+      try {
+        const data = await apiGet({ action: 'public', t: String(Date.now()) });
+        if (data && data.settings) {
+          applyRemoteSettings(data.settings);
+          remoteOnline = true;
+          return true;
+        }
+      } catch (e) {
+        remoteOnline = false;
+      }
+      return false;
+    }
+
+    async function refreshAdminFromServer() {
+      if (!hasEndpoint() || !adminKey) {
+        updateSyncBar();
+        return false;
+      }
+      try {
+        const data = await apiPost('admin', { key: adminKey });
+        if (data.settings) applyRemoteSettings(data.settings);
+        if (Array.isArray(data.bookings)) state.bookings = data.bookings;
+        if (Array.isArray(data.orders)) state.orders = data.orders;
+        remoteOnline = true;
+        saveState();
+      } catch (e) {
+        remoteOnline = false;
+        showToast('مش قادرة أقرأ من جوجل شيت: ' + (e.message || 'خطأ غير معروف'), 'error');
+      }
+      if (currentView === 'admin') renderAdmin();
+      return remoteOnline;
+    }
+
+    function pushSettingsToServer() {
+      if (!hasEndpoint() || !adminKey) {
+        updateSyncBar();
+        return;
+      }
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        apiPost('saveSettings', { key: adminKey, settings: state.settings, groups: state.groups })
+          .then(() => { remoteOnline = true; updateSyncBar(); showToast('اتحفظ في جوجل شيت'); })
+          .catch(err => { remoteOnline = false; updateSyncBar(); showToast('اتحفظ على الشاشة بس، مش في الشيت: ' + (err.message || ''), 'error'); });
+      }, 350);
+    }
+
+    function updateSyncBar() {
+      const bar = document.getElementById('admin-sync-bar');
+      if (!bar) return;
+      let cls = 'rounded-xl px-3.5 py-2.5 text-xs font-bold border flex items-center gap-2 ';
+      let html = '';
+      if (!hasEndpoint()) {
+        cls += 'bg-amber-50 border-gold-400/50 text-plum-900';
+        html = '<i data-lucide="plug-zap" class="w-4 h-4 shrink-0"></i><span>الموقع لسه مش مربوط بجوجل شيت. الحجز بيتبعت واتساب لحد ما نربط الشيت — الخطوات في صفحة <a class="underline" href="setup-orders/">إعداد الطلبات</a>.</span>';
+      } else if (!remoteOnline) {
+        cls += 'bg-rose-50 border-rose-200 text-rose-700';
+        html = '<i data-lucide="wifi-off" class="w-4 h-4 shrink-0"></i><span>مش متصلة بجوجل شيت دلوقتي — اللي على الشاشة من آخر تحميل.</span>';
+      } else {
+        cls += 'bg-sage-100 border-sage-700/30 text-sage-700';
+        html = '<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span>متصلة بجوجل شيت — أي حجز أو تعديل بيتحفظ على طول.</span>';
+      }
+      bar.className = cls;
+      bar.innerHTML = html;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('admin-password-input');
+      const errBox = document.getElementById('admin-login-error');
+      const submitBtn = document.querySelector('#admin-login-form button[type="submit"]');
+      const value = (input.value || '').trim();
+      errBox.classList.add('hidden');
+      if (!value) return;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'بنتحقق...'; }
+      let ok = false;
+      try {
+        if (CFG.adminHash) {
+          ok = (await sha256Hex(value)) === CFG.adminHash;
+        } else {
+          ok = true;
+        }
+      } catch (e) {
+        ok = false;
+      }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'دخول'; }
+      if (!ok) {
+        errBox.textContent = 'كلمة السر غلط. جربي تاني.';
+        errBox.classList.remove('hidden');
+        input.select();
+        return;
+      }
+      adminKey = value;
+      input.value = '';
+      switchView('admin');
+    }
+
+    function adminLogout() {
+      adminKey = '';
+      remoteOnline = false;
+      currentAdminTab = 'overview';
+      switchView('home');
+      showToast('خرجتي من لوحة الإدارة');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-800 text-white border-rose-700'
+        : 'bg-plum-800 text-cream-50 border-plum-700';
+      el.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-sm font-semibold shadow-lg flex items-center gap-2 transition ${colors}`;
+      el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+      container.appendChild(el);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function formatDateAr(iso) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+      if (!m) return String(iso || '');
+      const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+      const day = Number(m[3]);
+      const month = months[Number(m[2]) - 1] || '';
+      return day + ' ' + month + ' ' + m[1];
+    }
+
+    function formatEGP(num) {
+      const n = Number(num) || 0;
+      return n.toLocaleString('en-US') + ' ج';
+    }
+
+    function getCourse(id) {
+      return state.courses.find(c => c.id === id);
+    }
+
+    function getGroup(id) {
+      return state.groups.find(g => g.id === id);
+    }
+
+    function remainingSeats(group) {
+      return Math.max(0, Number(group.capacity) - Number(group.enrolled));
+    }
+
+    function updateBrandUI() {
+      const b = state.settings.brandName || 'أتيليه وأكاديمية خيوط';
+      document.getElementById('nav-brand-name').textContent = b;
+      document.getElementById('footer-brand').textContent = b;
+      document.getElementById('footer-address').textContent = state.settings.address || '';
+      document.getElementById('footer-phone').textContent = 'واتساب: ' + (state.settings.whatsapp || '');
+      document.title = `${b} — تفصيل وحجز كورسات الخياطة`;
+    }
+
+    function switchView(view) {
+      if (view === 'admin' && !adminKey) view = 'adminlock';
+      currentView = view;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`view-${view}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('tab-active', btn.dataset.nav === view);
+        btn.classList.toggle('text-plum-900', btn.dataset.nav !== view);
+      });
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        btn.classList.toggle('bg-plum-700', btn.dataset.nav === view);
+        btn.classList.toggle('text-white', btn.dataset.nav === view);
+      });
+      document.getElementById('mobile-menu').classList.add('hidden');
+
+      if (view === 'home') renderHomeStats();
+      if (view === 'courses') renderCourses();
+      if (view === 'admin') { renderAdmin(); updateSyncBar(); refreshAdminFromServer(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHomeStats() {
+      const totalSeats = state.groups.reduce((sum, g) => sum + remainingSeats(g), 0);
+      document.getElementById('home-stat-courses').textContent = state.courses.length;
+      document.getElementById('home-stat-seats').textContent = totalSeats;
+      const minDeposit = state.courses.reduce((min, c) => (min === null || Number(c.deposit) < min) ? Number(c.deposit) : min, null);
+      document.getElementById('home-stat-orders').textContent = minDeposit ? formatEGP(minDeposit) : '—';
+    }
+
+    function renderCourses() {
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        const active = chip.dataset.cat === currentCourseFilter;
+        chip.className = active
+          ? 'filter-chip px-4 py-2 rounded-xl text-xs font-bold border border-plum-700 bg-plum-700 text-white transition'
+          : 'filter-chip px-4 py-2 rounded-xl text-xs font-bold border border-cream-300 bg-white text-plum-800 hover:bg-cream-100 transition';
+      });
+
+      const list = currentCourseFilter === 'all'
+        ? state.courses
+        : state.courses.filter(c => c.category === currentCourseFilter);
+
+      const grid = document.getElementById('courses-grid');
+      grid.innerHTML = list.map(course => {
+        const courseGroups = state.groups.filter(g => g.courseId === course.id);
+        const totalOpen = courseGroups.reduce((sum, g) => sum + remainingSeats(g), 0);
+        const badgeClass = course.category === 'casual'
+          ? 'bg-sage-100 text-sage-700'
+          : course.category === 'soiree'
+            ? 'bg-amber-50 text-gold-600'
+            : 'bg-rose-50 text-plum-700';
+
+        const groupsHtml = courseGroups.map(g => {
+          const left = remainingSeats(g);
+          return `
+            <div class="flex items-center justify-between gap-2 text-xs bg-cream-50 border border-cream-200 rounded-xl px-3 py-2">
+              <div>
+                <div class="font-bold text-plum-900">${g.label}</div>
+                <div class="text-stone-500">${g.schedule} • يبدأ ${formatDateAr(g.startDate)}</div>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-full font-bold ${left > 0 ? 'bg-sage-100 text-sage-700' : 'bg-rose-100 text-rose-700'}">
+                ${left > 0 ? `متبقي ${left}` : 'مكتمل'}
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="soft-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="relative">
+              <img src="${course.image}" alt="${course.title}" class="w-full h-52 object-cover" />
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${badgeClass}">${course.categoryLabel}</span>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-plum-900/80 text-cream-50 backdrop-blur">${course.level}</span>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col space-y-4">
+              <div>
+                <h2 class="text-lg font-extrabold text-plum-900">${course.title}</h2>
+                <p class="text-xs text-stone-500 mt-1 flex items-center gap-1.5">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${course.duration}
+                </p>
+                <p class="text-sm text-stone-600 mt-2 leading-relaxed">${course.summary}</p>
+              </div>
+              <div class="space-y-2">
+                <div class="text-xs font-bold text-plum-800">المجموعات القادمة:</div>
+                ${groupsHtml || '<div class="text-xs text-stone-500">لا توجد مجموعات مفتوحة حالياً</div>'}
+              </div>
+              <div class="mt-auto pt-4 border-t border-cream-200 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xl font-extrabold text-plum-800">${formatEGP(course.price)}</div>
+                  <div class="text-[11px] text-stone-500">العربون لحجز المقعد: ${formatEGP(course.deposit)}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-syllabus="${course.id}" class="px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white hover:bg-cream-100 text-plum-800 text-xs font-bold transition">
+                    المنهج
+                  </button>
+                  <button type="button" data-book-course="${course.id}" ${totalOpen === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-xs font-bold text-white transition ${totalOpen > 0 ? 'bg-plum-700 hover:bg-plum-800' : 'bg-stone-300 cursor-not-allowed'}">
+                    ${totalOpen > 0 ? 'احجزي الآن' : 'مكتمل'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-syllabus]').forEach(btn => {
+        btn.addEventListener('click', () => openSyllabus(btn.dataset.syllabus));
+      });
+      grid.querySelectorAll('[data-book-course]').forEach(btn => {
+        btn.addEventListener('click', () => openBookingModal(btn.dataset.bookCourse));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openSyllabus(courseId) {
+      const course = getCourse(courseId);
+      if (!course) return;
+      document.getElementById('syllabus-title').textContent = course.title;
+      document.getElementById('syllabus-content').innerHTML = `
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="px-3 py-1 rounded-full bg-cream-100 font-bold text-plum-800">${course.duration}</span>
+          <span class="px-3 py-1 rounded-full bg-sage-100 font-bold text-sage-700">${formatEGP(course.price)}</span>
+          <span class="px-3 py-1 rounded-full bg-amber-50 font-bold text-gold-600">العربون: ${formatEGP(course.deposit)}</span>
+        </div>
+        <div class="space-y-2.5">
+          <div class="text-sm font-bold text-plum-900">هتتعلمي إيه في الكورس؟</div>
+          <ul class="space-y-2">
+            ${course.syllabus.map(item => `
+              <li class="flex items-start gap-2 text-sm text-stone-700">
+                <i data-lucide="check" class="w-4 h-4 text-sage-700 shrink-0 mt-0.5"></i>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <button type="button" id="syllabus-book-btn" class="w-full py-3 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-sm font-bold">احجزي مكانك في الكورس</button>
+      `;
+      document.getElementById('syllabus-book-btn').addEventListener('click', () => {
+        closeModal('modal-syllabus');
+        openBookingModal(courseId);
+      });
+      openModal('modal-syllabus');
+    }
+
+    function normalizeEgyptPhone(raw) {
+      const digits = String(raw || '').replace(/[^0-9]/g, '');
+      if (digits.startsWith('20')) return digits;
+      if (digits.startsWith('0')) return '2' + digits;
+      return '20' + digits;
+    }
+
+    function renderBookingPaymentHint() {
+      const form = document.getElementById('booking-form');
+      const course = getCourse(form.courseId.value);
+      const method = form.paymentMethod.value;
+      const deposit = Number(form.paidAmount.value) || (course ? course.deposit : 0);
+      const box = document.getElementById('booking-payment-hint');
+      const transferFields = document.getElementById('booking-transfer-fields');
+
+      if (method === 'فودافون كاش') {
+        transferFields.classList.remove('hidden');
+        const num = state.settings.vodafoneCash || '01001234567';
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-plum-900 flex items-center gap-1.5">
+                <i data-lucide="smartphone" class="w-4 h-4 text-rose-700"></i>
+                التحويل عبر فودافون كاش
+              </div>
+              <div class="text-[11px] text-stone-600 mt-0.5">حولي مبلغ العربون المطلوب: <strong class="text-plum-900">${formatEGP(deposit)}</strong></div>
+            </div>
+            <button type="button" id="copy-vf-btn" class="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ الرقم
+            </button>
+          </div>
+          <div class="bg-white border border-cream-300 rounded-xl px-3 py-2 flex items-center justify-between" dir="ltr">
+            <span class="font-extrabold text-base tracking-wider text-plum-900">${num}</span>
+            <span class="text-[10px] text-stone-500 font-sans">Vodafone Cash</span>
+          </div>
+        `;
+        document.getElementById('copy-vf-btn').addEventListener('click', () => copyTextSafe(num));
+      } else if (method === 'InstaPay') {
+        transferFields.classList.remove('hidden');
+        const handle = state.settings.instapay || 'khuyoot.atelier@instapay';
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-plum-900">التحويل عبر InstaPay</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">مبلغ العربون المطلوب: <strong class="text-plum-900">${formatEGP(deposit)}</strong></div>
+            </div>
+            <button type="button" id="copy-ip-btn" class="px-3 py-1.5 rounded-xl bg-plum-700 hover:bg-plum-800 text-white text-xs font-bold flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ الحساب
+            </button>
+          </div>
+          <div class="bg-white border border-cream-300 rounded-xl px-3 py-2 font-bold text-sm text-plum-900" dir="ltr">${handle}</div>
+        `;
+        document.getElementById('copy-ip-btn').addEventListener('click', () => copyTextSafe(handle));
+      } else {
+        transferFields.classList.add('hidden');
+        box.innerHTML = `<strong>دفع نقدي في الأتيليه:</strong> سيتم حفظ مقعدك مبدئياً بحالة "قيد التأكيد"، ويرجى الحضور لدفع العربون (${formatEGP(deposit)}) في ${state.settings.address || 'مقر الأتيليه'}.`;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openBookingModal(courseId) {
+      const course = getCourse(courseId) || state.courses[0];
+      const form = document.getElementById('booking-form');
+      form.reset();
+      form.courseId.value = course.id;
+      document.getElementById('booking-modal-course-title').textContent = `${course.title} — الإجمالي ${formatEGP(course.price)}`;
+      const select = document.getElementById('booking-group-select');
+      const groups = state.groups.filter(g => g.courseId === course.id);
+      select.innerHTML = groups.map(g => {
+        const left = remainingSeats(g);
+        return `<option value="${g.id}" ${left === 0 ? 'disabled' : ''}>${g.label} (${g.schedule}) — ${left > 0 ? `متبقي ${left} مقاعد` : 'مكتمل'}</option>`;
+      }).join('');
+      document.getElementById('booking-paid-input').value = course.deposit;
+      renderBookingPaymentHint();
+      openModal('modal-booking');
+    }
+
+    function showReceipt(heading, rows, copyText, isSuccess = true) {
+      document.getElementById('receipt-heading').textContent = heading;
+      const subEl = document.getElementById('receipt-subtitle');
+      const wrapEl = document.getElementById('receipt-icon-wrap');
+      const iconEl = document.getElementById('receipt-icon');
+      if (isSuccess) {
+        subEl.textContent = 'احتفظي بالكود لمتابعة حالة الحجز أو عند الحضور';
+        wrapEl.className = 'w-14 h-14 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center mx-auto';
+        iconEl.setAttribute('data-lucide', 'check-circle-2');
+      } else {
+        subEl.textContent = 'الحجز مش متسجل عندنا لسه — لازم تبعتيه على واتساب عشان ما يضيعش';
+        wrapEl.className = 'w-14 h-14 rounded-full bg-rose-50 text-rose-700 flex items-center justify-center mx-auto';
+        iconEl.setAttribute('data-lucide', 'alert-triangle');
+      }
+      document.getElementById('receipt-details').innerHTML = rows.map(([k, v]) => `
+        <div class="flex items-center justify-between gap-2 border-b border-cream-200/70 pb-1 last:border-0">
+          <span class="text-stone-500 text-xs">${k}</span>
+          <span class="font-bold text-plum-900">${v}</span>
+        </div>
+      `).join('');
+      lastReceiptCopyText = copyText;
+      const waNum = normalizeEgyptPhone(state.settings.whatsapp || state.settings.vodafoneCash || '01001234567');
+      document.getElementById('receipt-whatsapp-link').href = `https://wa.me/${waNum}?text=${encodeURIComponent(copyText)}`;
+      openModal('modal-receipt');
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ رسالة التأكيد بنجاح')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ رسالة التأكيد بنجاح');
+      } catch (e) {
+        showToast('لم نتمكن من النسخ تلقائياً', 'error');
+      }
+      ta.remove();
+    }
+
+    // ==================== ADMIN RENDERING ====================
+    function renderAdmin() {
+      document.getElementById('badge-bookings-count').textContent = state.bookings.length;
+      document.getElementById('badge-orders-count').textContent = state.orders.length;
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        const active = btn.dataset.adminTab === currentAdminTab;
+        btn.classList.toggle('subtab-active', active);
+        btn.classList.toggle('text-stone-600', !active);
+      });
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`admin-panel-${currentAdminTab}`).classList.remove('hidden');
+
+      if (currentAdminTab === 'overview') renderAdminOverview();
+      if (currentAdminTab === 'bookings') renderAdminBookings();
+      if (currentAdminTab === 'orders') renderAdminOrders();
+      if (currentAdminTab === 'groups') renderAdminGroups();
+      if (currentAdminTab === 'finance') renderAdminFinance();
+      if (currentAdminTab === 'settings') fillSettingsForm();
+      updateSyncBar();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function computeFinancials() {
+      const coursesIncome = state.bookings
+        .filter(b => b.status !== 'ملغي')
+        .reduce((sum, b) => sum + Number(b.paidAmount || 0), 0);
+      const coursesPending = state.bookings
+        .filter(b => b.status !== 'ملغي')
+        .reduce((sum, b) => sum + Math.max(0, Number(b.totalPrice || 0) - Number(b.paidAmount || 0)), 0);
+      const ordersIncome = state.orders.reduce((sum, o) => sum + Number(o.paidAmount || 0), 0);
+      const ordersPending = state.orders.reduce((sum, o) => sum + Math.max(0, Number(o.estimatedPrice || 0) - Number(o.paidAmount || 0)), 0);
+      const totalExpenses = state.expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+      const totalCollected = coursesIncome + ordersIncome;
+      const totalPending = coursesPending + ordersPending;
+      const netProfit = totalCollected - totalExpenses;
+      return { coursesIncome, ordersIncome, totalCollected, totalPending, totalExpenses, netProfit };
+    }
+
+    function renderAdminOverview() {
+      const fin = computeFinancials();
+      const totalSeats = state.groups.reduce((s, g) => s + remainingSeats(g), 0);
+      const kpis = [
+        { label: 'إجمالي المحصل الفعلي', value: formatEGP(fin.totalCollected), sub: `متبقي عند العميلات: ${formatEGP(fin.totalPending)}`, icon: 'wallet', cls: 'bg-sage-100 text-sage-700' },
+        { label: 'صافي الربح بعد المصروفات', value: formatEGP(fin.netProfit), sub: `المصروفات: ${formatEGP(fin.totalExpenses)}`, icon: 'trending-up', cls: 'bg-amber-50 text-gold-600' },
+        { label: 'حجوزات الكورسات النشطة', value: state.bookings.filter(b => b.status !== 'ملغي').length, sub: `المقاعد المتاحة: ${totalSeats}`, icon: 'graduation-cap', cls: 'bg-cream-100 text-plum-700' },
+        { label: 'طلبات التفصيل الحالية', value: state.orders.filter(o => o.status !== 'تم التسليم').length, sub: `إجمالي الطلبات: ${state.orders.length}`, icon: 'scissors', cls: 'bg-rose-50 text-plum-700' }
+      ];
+      document.getElementById('admin-kpi-grid').innerHTML = kpis.map(k => `
+        <div class="soft-card rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-stone-500">${k.label}</span>
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center ${k.cls}"><i data-lucide="${k.icon}" class="w-4 h-4"></i></div>
+          </div>
+          <div class="text-xl sm:text-2xl font-extrabold text-plum-900">${k.value}</div>
+          <div class="text-[11px] text-stone-500">${k.sub}</div>
+        </div>
+      `).join('');
+
+      if (window.Chart) {
+        const ctx1 = document.getElementById('revenue-chart').getContext('2d');
+        if (revenueChart) revenueChart.destroy();
+        revenueChart = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: ['إيرادات الكورسات', 'إيرادات التفصيل', 'المصروفات', 'صافي الربح'],
+            datasets: [{
+              label: 'جنيه مصري',
+              data: [fin.coursesIncome, fin.ordersIncome, fin.totalExpenses, Math.max(0, fin.netProfit)],
+              backgroundColor: ['#653343', '#B8924A', '#C97B84', '#355E4B'],
+              borderRadius: 10
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+
+        const casualCount = state.bookings.filter(b => getCourse(b.courseId)?.category === 'casual' && b.status !== 'ملغي').length;
+        const soireeCount = state.bookings.filter(b => getCourse(b.courseId)?.category === 'soiree' && b.status !== 'ملغي').length;
+        const comboCount = state.bookings.filter(b => getCourse(b.courseId)?.category === 'combo' && b.status !== 'ملغي').length;
+        const ctx2 = document.getElementById('distribution-chart').getContext('2d');
+        if (distChart) distChart.destroy();
+        distChart = new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: ['كورسات كاجوال', 'كورسات سواريه', 'دبلومة شاملة', 'طلبات تفصيل'],
+            datasets: [{
+              data: [casualCount, soireeCount, comboCount, state.orders.length],
+              backgroundColor: ['#355E4B', '#B8924A', '#653343', '#D4A5A5'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } }
+          }
+        });
+      }
+    }
+
+    function renderAdminBookings() {
+      const q = (document.getElementById('bookings-search').value || '').trim().toLowerCase();
+      const sf = document.getElementById('bookings-status-filter').value;
+      const rows = state.bookings.filter(b => {
+        const matchStatus = sf === 'all' || b.status === sf;
+        const matchQ = !q || b.studentName.toLowerCase().includes(q) || b.phone.includes(q) || b.code.toLowerCase().includes(q);
+        return matchStatus && matchQ;
+      });
+
+      const body = document.getElementById('bookings-table-body');
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-stone-500">لا توجد حجوزات مطابقة للبحث</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = rows.map(b => {
+        const course = getCourse(b.courseId);
+        const group = getGroup(b.groupId);
+        const badge = b.status === 'مكتمل'
+          ? 'bg-sage-100 text-sage-700'
+          : b.status === 'مؤكد'
+            ? 'bg-amber-50 text-gold-600'
+            : b.status === 'ملغي'
+              ? 'bg-rose-100 text-rose-700'
+              : 'bg-cream-200 text-plum-800';
+        return `
+          <tr class="hover:bg-cream-50/70">
+            <td class="p-3.5 font-extrabold text-plum-800 whitespace-nowrap">${b.code}</td>
+            <td class="p-3.5">
+              <div class="font-bold text-plum-900">${b.studentName}</div>
+              <div class="text-xs text-stone-500">${b.phone}</div>
+            </td>
+            <td class="p-3.5">
+              <div class="font-semibold text-stone-800">${course ? course.title : 'كورس'}</div>
+              <div class="text-xs text-stone-500">${group ? `${group.label} (${group.schedule})` : ''}</div>
+            </td>
+            <td class="p-3.5 whitespace-nowrap">
+              <div class="font-bold text-sage-700">${formatEGP(b.paidAmount)}</div>
+              <div class="text-[11px] text-stone-500">من ${formatEGP(b.totalPrice)}</div>
+            </td>
+            <td class="p-3.5 text-xs text-stone-600 whitespace-nowrap">
+              <div class="font-semibold text-plum-900">${b.paymentMethod}</div>
+              ${b.senderWallet ? `<div class="text-[11px] text-stone-500">محفظة: ${b.senderWallet}</div>` : ''}
+              ${b.txRef ? `<div class="text-[11px] text-gold-600 font-bold">مرجع: ${b.txRef}</div>` : ''}
+            </td>
+            <td class="p-3.5">
+              <select data-booking-status="${b.code}" class="rounded-lg border border-cream-300 px-2 py-1 text-xs font-bold ${badge}">
+                ${['قيد التأكيد', 'بانتظار مراجعة التحويل', 'مؤكد', 'مكتمل', 'ملغي'].map(st => `<option value="${st}" ${b.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </td>
+            <td class="p-3.5 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-booking-pay="${b.code}" class="p-1.5 rounded-lg bg-sage-100 text-sage-700 hover:bg-sage-200" title="تسجيل كامل المبلغ">
+                  <i data-lucide="banknote" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-booking-del="${b.code}" class="p-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100" title="حذف الحجز">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      body.querySelectorAll('[data-booking-status]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const b = state.bookings.find(x => x.code === sel.dataset.bookingStatus);
+          if (!b) return;
+          const prev = b.status;
+          const next = sel.value;
+          const grp = getGroup(b.groupId);
+          if (grp) {
+            if (prev !== 'ملغي' && next === 'ملغي') grp.enrolled = Math.max(0, grp.enrolled - 1);
+            if (prev === 'ملغي' && next !== 'ملغي') grp.enrolled = Math.min(grp.capacity, grp.enrolled + 1);
+          }
+          b.status = next;
+          if (next === 'مكتمل') b.paidAmount = b.totalPrice;
+          saveState();
+          renderAdminBookings();
+          showToast(`تم تحديث حالة الحجز ${b.code} إلى "${next}"`);
+          if (hasEndpoint() && adminKey) {
+            apiPost('updateBooking', { key: adminKey, code: b.code, status: b.status, paidAmount: b.paidAmount })
+              .then(() => { remoteOnline = true; updateSyncBar(); })
+              .catch(err => { remoteOnline = false; updateSyncBar(); showToast('التغيير على الشاشة بس — مش في الشيت: ' + (err.message || ''), 'error'); });
+          }
+        });
+      });
+      body.querySelectorAll('[data-booking-pay]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const b = state.bookings.find(x => x.code === btn.dataset.bookingPay);
+          if (!b) return;
+          b.paidAmount = b.totalPrice;
+          b.status = 'مكتمل';
+          saveState();
+          renderAdminBookings();
+          showToast(`تم تسجيل سداد كامل المبلغ للحجز ${b.code}`);
+          if (hasEndpoint() && adminKey) {
+            apiPost('updateBooking', { key: adminKey, code: b.code, status: b.status, paidAmount: b.paidAmount })
+              .then(() => { remoteOnline = true; updateSyncBar(); })
+              .catch(err => { remoteOnline = false; updateSyncBar(); showToast('التغيير على الشاشة بس — مش في الشيت: ' + (err.message || ''), 'error'); });
+          }
+        });
+      });
+      body.querySelectorAll('[data-booking-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = state.bookings.findIndex(x => x.code === btn.dataset.bookingDel);
+          if (idx === -1) return;
+          const b = state.bookings[idx];
+          const grp = getGroup(b.groupId);
+          if (grp && b.status !== 'ملغي') grp.enrolled = Math.max(0, grp.enrolled - 1);
+          state.bookings.splice(idx, 1);
+          saveState();
+          renderAdmin();
+          showToast(`تم حذف الحجز ${b.code}`);
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAdminOrders() {
+      const q = (document.getElementById('orders-search').value || '').trim().toLowerCase();
+      const sf = document.getElementById('orders-status-filter').value;
+      const rows = state.orders.filter(o => {
+        const matchStatus = sf === 'all' || o.status === sf;
+        const matchQ = !q || o.clientName.toLowerCase().includes(q) || o.phone.includes(q) || o.itemType.toLowerCase().includes(q) || o.id.toLowerCase().includes(q);
+        return matchStatus && matchQ;
+      });
+      const grid = document.getElementById('orders-cards-grid');
+      if (!rows.length) {
+        grid.innerHTML = `<div class="md:col-span-2 soft-card rounded-2xl p-8 text-center text-stone-500 text-sm">لا توجد طلبات تفصيل مطابقة</div>`;
+        return;
+      }
+      grid.innerHTML = rows.map(o => {
+        const m = o.measurements || {};
+        const remain = Math.max(0, Number(o.estimatedPrice || 0) - Number(o.paidAmount || 0));
+        return `
+          <div class="soft-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold text-plum-700 bg-cream-100 px-2 py-0.5 rounded-md">${o.id}</span>
+                  <h3 class="font-extrabold text-plum-900">${o.clientName}</h3>
+                </div>
+                <div class="text-xs text-stone-500 mt-1">${o.itemType} • ${o.phone}</div>
+              </div>
+              <select data-order-status="${o.id}" class="rounded-lg border border-cream-300 bg-cream-50 px-2 py-1 text-xs font-bold text-plum-800">
+                ${['طلب جديد', 'أخذ المقاسات', 'تحت القص والخياطة', 'موعد بروفة', 'جاهز للتسليم', 'تم التسليم'].map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center bg-cream-50 rounded-xl p-2.5 border border-cream-200 text-xs">
+              <div><div class="text-stone-400">الصدر</div><div class="font-bold text-plum-900">${m.bust || '-'}</div></div>
+              <div><div class="text-stone-400">الوسط</div><div class="font-bold text-plum-900">${m.waist || '-'}</div></div>
+              <div><div class="text-stone-400">الأرداف</div><div class="font-bold text-plum-900">${m.hips || '-'}</div></div>
+              <div><div class="text-stone-400">الكتف</div><div class="font-bold text-plum-900">${m.shoulder || '-'}</div></div>
+              <div><div class="text-stone-400">الكم</div><div class="font-bold text-plum-900">${m.sleeve || '-'}</div></div>
+              <div><div class="text-stone-400">الطول</div><div class="font-bold text-plum-900">${m.length || '-'}</div></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-stone-600"><i data-lucide="calendar" class="w-3.5 h-3.5 inline ml-1"></i>التسليم: <strong>${formatDateAr(o.dueDate)}</strong></span>
+              <span>السعر: <strong>${formatEGP(o.estimatedPrice)}</strong> | مدفوع: <strong class="text-sage-700">${formatEGP(o.paidAmount)}</strong> | متبقي: <strong class="text-rose-700">${formatEGP(remain)}</strong></span>
+            </div>
+            ${o.notes ? `<p class="text-xs text-stone-600 bg-white border border-cream-200 rounded-xl p-2.5">${o.notes}</p>` : ''}
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" data-edit-meas="${o.id}" class="px-3.5 py-1.5 rounded-xl bg-plum-700 text-white text-xs font-bold hover:bg-plum-800">تعديل المقاسات والسعر</button>
+              <button type="button" data-del-order="${o.id}" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-order-status]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const o = state.orders.find(x => x.id === sel.dataset.orderStatus);
+          if (!o) return;
+          o.status = sel.value;
+          if (sel.value === 'تم التسليم') o.paidAmount = o.estimatedPrice;
+          saveState();
+          renderAdminOrders();
+          showToast(`تم تحديث مرحلة طلب ${o.clientName}`);
+          if (hasEndpoint() && adminKey) {
+            apiPost('updateOrder', { key: adminKey, id: o.id, status: o.status, paidAmount: o.paidAmount })
+              .then(() => { remoteOnline = true; updateSyncBar(); })
+              .catch(err => { remoteOnline = false; updateSyncBar(); showToast('التغيير على الشاشة بس — مش في الشيت: ' + (err.message || ''), 'error'); });
+          }
+        });
+      });
+      grid.querySelectorAll('[data-edit-meas]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const o = state.orders.find(x => x.id === btn.dataset.editMeas);
+          if (!o) return;
+          const form = document.getElementById('measurements-form');
+          form.orderId.value = o.id;
+          document.getElementById('meas-client-title').textContent = `${o.clientName} — ${o.itemType}`;
+          const m = o.measurements || {};
+          form.bust.value = m.bust || '';
+          form.waist.value = m.waist || '';
+          form.hips.value = m.hips || '';
+          form.shoulder.value = m.shoulder || '';
+          form.sleeve.value = m.sleeve || '';
+          form.length.value = m.length || '';
+          form.estimatedPrice.value = o.estimatedPrice || 0;
+          form.paidAmount.value = o.paidAmount || 0;
+          form.notes.value = o.notes || '';
+          openModal('modal-measurements');
+        });
+      });
+      grid.querySelectorAll('[data-del-order]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.orders = state.orders.filter(x => x.id !== btn.dataset.delOrder);
+          saveState();
+          renderAdmin();
+          showToast('تم حذف طلب التفصيل');
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAdminGroups() {
+      const grid = document.getElementById('admin-groups-grid');
+      grid.innerHTML = state.groups.map(g => {
+        const course = getCourse(g.courseId);
+        const left = remainingSeats(g);
+        const pct = g.capacity > 0 ? Math.min(100, Math.round((g.enrolled / g.capacity) * 100)) : 0;
+        return `
+          <div class="soft-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-plum-900 text-sm">${g.label}</h3>
+                <p class="text-xs text-stone-500 mt-0.5">${course ? course.title : ''}</p>
+              </div>
+              <button type="button" data-del-group="${g.id}" class="p-1 text-stone-400 hover:text-rose-600" title="حذف المجموعة">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1">
+              <div><i data-lucide="clock" class="w-3.5 h-3.5 inline ml-1"></i>${g.schedule}</div>
+              <div><i data-lucide="calendar" class="w-3.5 h-3.5 inline ml-1"></i>تبدأ: ${formatDateAr(g.startDate)}</div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-bold text-plum-800">المسجلات: ${g.enrolled} / ${g.capacity}</span>
+                <span class="${left > 0 ? 'text-sage-700' : 'text-rose-700'} font-bold">${left > 0 ? `متبقي ${left}` : 'مكتمل'}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-cream-200 overflow-hidden">
+                <div class="h-full rounded-full bg-plum-700" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-cream-100 text-xs">
+              <span>تعديل السعة:</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-cap-dec="${g.id}" class="w-7 h-7 rounded-lg border border-cream-300 bg-white font-bold">-</button>
+                <span class="font-bold w-6 text-center">${g.capacity}</span>
+                <button type="button" data-cap-inc="${g.id}" class="w-7 h-7 rounded-lg border border-cream-300 bg-white font-bold">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-cap-inc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = getGroup(btn.dataset.capInc);
+          if (g) { g.capacity += 1; saveState(); renderAdminGroups(); pushSettingsToServer(); }
+        });
+      });
+      grid.querySelectorAll('[data-cap-dec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = getGroup(btn.dataset.capDec);
+          if (g && g.capacity > g.enrolled && g.capacity > 1) { g.capacity -= 1; saveState(); renderAdminGroups(); pushSettingsToServer(); }
+        });
+      });
+      grid.querySelectorAll('[data-del-group]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.groups = state.groups.filter(x => x.id !== btn.dataset.delGroup);
+          saveState();
+          renderAdminGroups();
+          showToast('تم حذف المجموعة');
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAdminFinance() {
+      const fin = computeFinancials();
+      document.getElementById('finance-summary-cards').innerHTML = `
+        <div class="soft-card rounded-2xl p-4">
+          <div class="text-xs text-stone-500">إجمالي المحصل (كورسات + تفصيل)</div>
+          <div class="text-2xl font-extrabold text-sage-700 mt-1">${formatEGP(fin.totalCollected)}</div>
+        </div>
+        <div class="soft-card rounded-2xl p-4">
+          <div class="text-xs text-stone-500">إجمالي المصروفات</div>
+          <div class="text-2xl font-extrabold text-rose-700 mt-1">${formatEGP(fin.totalExpenses)}</div>
+        </div>
+        <div class="soft-card rounded-2xl p-4">
+          <div class="text-xs text-stone-500">صافي الربح</div>
+          <div class="text-2xl font-extrabold text-plum-900 mt-1">${formatEGP(fin.netProfit)}</div>
+        </div>
+      `;
+      const body = document.getElementById('expenses-table-body');
+      body.innerHTML = state.expenses.map(ex => `
+        <tr>
+          <td class="p-3 text-xs text-stone-500 whitespace-nowrap">${ex.date}</td>
+          <td class="p-3 font-semibold text-plum-900">${ex.title}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-cream-100 text-plum-800 text-xs font-bold">${ex.category}</span></td>
+          <td class="p-3 font-bold text-rose-700 whitespace-nowrap">${formatEGP(ex.amount)}</td>
+          <td class="p-3"><button type="button" data-del-ex="${ex.id}" class="text-stone-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+        </tr>
+      `).join('');
+      body.querySelectorAll('[data-del-ex]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.expenses = state.expenses.filter(x => x.id !== btn.dataset.delEx);
+          saveState();
+          renderAdminFinance();
+          showToast('تم حذف المصروف');
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function fillSettingsForm() {
+      const f = document.getElementById('settings-form');
+      f.brandName.value = state.settings.brandName || '';
+      f.ownerName.value = state.settings.ownerName || '';
+      f.whatsapp.value = state.settings.whatsapp || '';
+      f.address.value = state.settings.address || '';
+      f.vodafoneCash.value = state.settings.vodafoneCash || '';
+      f.instapay.value = state.settings.instapay || '';
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.nav));
+    });
+    document.querySelectorAll('[data-filter-courses]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCourseFilter = btn.dataset.filterCourses;
+        switchView('courses');
+      });
+    });
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentCourseFilter = chip.dataset.cat;
+        renderCourses();
+      });
+    });
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentAdminTab = btn.dataset.adminTab;
+        renderAdmin();
+      });
+    });
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.getElementById('quick-track-btn').addEventListener('click', () => openModal('modal-track'));
+    document.getElementById('mobile-track-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      openModal('modal-track');
+    });
+    document.getElementById('receipt-copy-btn').addEventListener('click', () => copyTextSafe(lastReceiptCopyText));
+    document.getElementById('booking-form').paymentMethod.addEventListener('change', renderBookingPaymentHint);
+    document.getElementById('booking-paid-input').addEventListener('input', renderBookingPaymentHint);
+
+    document.getElementById('admin-new-booking-btn').addEventListener('click', () => openBookingModal(state.courses[0].id));
+    document.getElementById('admin-new-order-btn').addEventListener('click', () => switchView('tailoring'));
+
+    // Course Booking submit
+    document.getElementById('booking-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const fd = new FormData(form);
+      const course = getCourse(fd.get('courseId'));
+      const group = getGroup(fd.get('groupId'));
+      if (!course || !group || remainingSeats(group) <= 0) {
+        showToast('عفواً، هذه المجموعة مكتملة العدد', 'error');
+        return;
+      }
+      const paid = Math.max(0, Number(fd.get('paidAmount')) || 0);
+      const booking = {
+        studentName: String(fd.get('studentName') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        courseId: course.id,
+        courseTitle: course.title,
+        groupId: group.id,
+        groupLabel: group.label,
+        totalPrice: course.price,
+        paidAmount: paid,
+        paymentMethod: String(fd.get('paymentMethod') || ''),
+        senderWallet: String(fd.get('senderWallet') || '').trim(),
+        txRef: String(fd.get('txRef') || '').trim(),
+        notes: String(fd.get('notes') || '').trim()
+      };
+      const transferLine = (booking.senderWallet || booking.txRef)
+        ? '\nرقم المحفظة المحوّل منها: ' + (booking.senderWallet || '-') + '\nرقم العملية: ' + (booking.txRef || '-')
+        : '';
+      const waText = 'مرحباً ' + state.settings.brandName + '، قمت بحجز كورس (' + course.title + ') - مجموعة (' + group.label + ').'
+        + '\nالاسم: ' + booking.studentName + '\nالموبايل: ' + booking.phone
+        + '\nطريقة الدفع: ' + booking.paymentMethod + ' (العربون: ' + paid + ' ج)' + transferLine
+        + '\nمرفق سكرين شوت التحويل لتأكيد الحجز.';
+
+      const oldLabel = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'جاري تسجيل الحجز...'; }
+      let serverBooking = null;
+      let errorText = '';
+      if (hasEndpoint()) {
+        try {
+          const data = await apiPost('booking', { booking: booking });
+          serverBooking = (data && data.booking) ? data.booking : { code: data && data.code, status: data && data.status };
+          remoteOnline = true;
+        } catch (err) {
+          errorText = (err && err.message) ? err.message : 'تعذر الاتصال بالسيرفر';
+          remoteOnline = false;
+        }
+      } else {
+        errorText = 'الموقع مش مربوط بجوجل شيت لسه';
+      }
+      if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+
+      if (serverBooking && serverBooking.code) {
+        const code = serverBooking.code;
+        const status = serverBooking.status || 'قيد التأكيد';
+        state.bookings.unshift(Object.assign({}, booking, { code: code, status: status, createdAt: new Date().toISOString().slice(0, 10) }));
+        group.enrolled = Number(group.enrolled || 0) + 1;
+        saveState();
+        closeModal('modal-booking');
+        form.reset();
+        renderHomeStats();
+        if (currentView === 'courses') renderCourses();
+        showReceipt('تم تسجيل حجزك بنجاح!', [
+          ['كود الحجز', code],
+          ['الاسم', booking.studentName],
+          ['الكورس', course.title],
+          ['المجموعة', group.label + ' — ' + group.schedule],
+          ['العربون / المدفوع', formatEGP(paid)],
+          ['الإجمالي', formatEGP(course.price)],
+          ['الحالة', status]
+        ], 'مرحباً ' + state.settings.brandName + '، حجزت كورس (' + course.title + ') - مجموعة (' + group.label + ').\nكود الحجز: ' + code
+          + '\nالاسم: ' + booking.studentName + '\nالموبايل: ' + booking.phone
+          + '\nطريقة الدفع: ' + booking.paymentMethod + ' (العربون: ' + paid + ' ج)' + transferLine
+          + '\nمرفق سكرين شوت التحويل لتأكيد الحجز.');
+      } else {
+        state.bookings.unshift(Object.assign({}, booking, { code: 'بدون كود', status: 'لم يصل للشيت', createdAt: new Date().toISOString().slice(0, 10) }));
+        saveState();
+        closeModal('modal-booking');
+        showReceipt('الحجز لسه ما اتسجلش — ابعتي التفاصيل على واتساب', [
+          ['السبب', errorText],
+          ['الاسم', booking.studentName],
+          ['الكورس', course.title],
+          ['المجموعة', group.label],
+          ['العربون', formatEGP(paid)]
+        ], waText, false);
+      }
+    });
+
+    // Tailoring Order submit
+    document.getElementById('tailoring-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const fd = new FormData(form);
+      const order = {
+        clientName: String(fd.get('clientName') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        itemType: String(fd.get('itemType') || ''),
+        dueDate: String(fd.get('dueDate') || ''),
+        fabricStatus: String(fd.get('fabricStatus') || ''),
+        estimatedPrice: Number(fd.get('estimatedPrice')) || 0,
+        notes: String(fd.get('notes') || '').trim(),
+        measurements: {
+          bust: fd.get('bust') || '',
+          waist: fd.get('waist') || '',
+          hips: fd.get('hips') || '',
+          shoulder: fd.get('shoulder') || '',
+          sleeve: fd.get('sleeve') || '',
+          length: fd.get('length') || ''
+        }
+      };
+      const waText = 'مرحباً ' + state.settings.brandName + '، أرسلت طلب تفصيل خاص (' + order.itemType + ').'
+        + '\nالاسم: ' + order.clientName + '\nالموبايل: ' + order.phone
+        + '\nموعد التسليم المطلوب: ' + order.dueDate + '\nحالة القماش: ' + order.fabricStatus;
+
+      const oldLabel = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'جاري إرسال الطلب...'; }
+      let serverOrder = null;
+      let errorText = '';
+      if (hasEndpoint()) {
+        try {
+          const data = await apiPost('order', { order: order });
+          serverOrder = (data && data.order) ? data.order : { id: data && data.id, status: data && data.status };
+          remoteOnline = true;
+        } catch (err) {
+          errorText = (err && err.message) ? err.message : 'تعذر الاتصال بالسيرفر';
+          remoteOnline = false;
+        }
+      } else {
+        errorText = 'الموقع مش مربوط بجوجل شيت لسه';
+      }
+      if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+
+      if (serverOrder && serverOrder.id) {
+        const id = serverOrder.id;
+        const status = serverOrder.status || 'طلب جديد';
+        state.orders.unshift(Object.assign({}, order, { id: id, paidAmount: 0, status: status, createdAt: new Date().toISOString().slice(0, 10) }));
+        saveState();
+        form.reset();
+        renderHomeStats();
+        showReceipt('تم استلام طلب التفصيل بنجاح!', [
+          ['كود الطلب', id],
+          ['الاسم', order.clientName],
+          ['نوع القطعة', order.itemType],
+          ['تاريخ التسليم', order.dueDate],
+          ['حالة القماش', order.fabricStatus],
+          ['الحالة', status]
+        ], 'مرحباً ' + state.settings.brandName + '، أرسلت طلب تفصيل خاص (' + order.itemType + ').\nكود الطلب: ' + id
+          + '\nالاسم: ' + order.clientName + '\nموعد التسليم المطلوب: ' + order.dueDate);
+      } else {
+        state.orders.unshift(Object.assign({}, order, { id: 'بدون كود', paidAmount: 0, status: 'لم يصل للشيت', createdAt: new Date().toISOString().slice(0, 10) }));
+        saveState();
+        showReceipt('الطلب لسه ما اتسجلش — ابعتي التفاصيل على واتساب', [
+          ['السبب', errorText],
+          ['الاسم', order.clientName],
+          ['نوع القطعة', order.itemType],
+          ['تاريخ التسليم', order.dueDate]
+        ], waText, false);
+      }
+    });
+
+    // Track search
+    document.getElementById('track-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const q = document.getElementById('track-input').value.trim();
+      const res = document.getElementById('track-result');
+      if (!q) return;
+      const key = q.toLowerCase();
+      res.innerHTML = '<div class="p-3 rounded-xl bg-cream-50 text-stone-600 text-xs font-bold">بندور على الكود...</div>';
+
+      let bookingMatches = state.bookings.filter(b => String(b.code).toLowerCase() === key || b.phone === q);
+      let orderMatches = state.orders.filter(o => String(o.id).toLowerCase() === key || o.phone === q);
+
+      if (hasEndpoint()) {
+        try {
+          const data = await apiGet({ action: 'track', q: q });
+          if (Array.isArray(data.bookings)) bookingMatches = data.bookings;
+          if (Array.isArray(data.orders)) orderMatches = data.orders;
+        } catch (err) {
+          // fall back to what is on this device
+        }
+      }
+
+      if (!bookingMatches.length && !orderMatches.length) {
+        res.innerHTML = '<div class="p-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">مفيش حجز أو طلب مطابق للكود ده. راجعي الكود أو ابعتي على واتساب.</div>';
+        return;
+      }
+      res.innerHTML = [].concat(
+        bookingMatches.map(b => {
+          const course = getCourse(b.courseId);
+          const title = b.courseTitle || (course ? course.title : 'كورس');
+          const groupLabel = b.groupLabel || '';
+          return '<div class="p-3 rounded-xl bg-cream-50 border border-cream-200 mb-2 space-y-1">'
+            + '<div class="flex justify-between font-bold text-plum-900"><span>' + b.code + ' — حجز كورس</span><span class="text-sage-700">' + (b.status || '') + '</span></div>'
+            + '<div class="text-xs text-stone-600">' + b.studentName + ' • ' + title + '</div>'
+            + (groupLabel ? '<div class="text-xs text-stone-500">' + groupLabel + '</div>' : '')
+            + '<div class="text-xs text-stone-500">مدفوع: ' + formatEGP(b.paidAmount) + ' من ' + formatEGP(b.totalPrice) + '</div>'
+            + '</div>';
+        }),
+        orderMatches.map(o => '<div class="p-3 rounded-xl bg-cream-50 border border-cream-200 mb-2 space-y-1">'
+          + '<div class="flex justify-between font-bold text-plum-900"><span>' + o.id + ' — طلب تفصيل</span><span class="text-gold-600">' + (o.status || '') + '</span></div>'
+          + '<div class="text-xs text-stone-600">' + o.clientName + ' • ' + o.itemType + '</div>'
+          + '<div class="text-xs text-stone-500">موعد التسليم: ' + formatDateAr(o.dueDate) + '</div>'
+          + '</div>')
+      ).join('');
+    });
+
+    // Search/Filter listeners in admin
+    document.getElementById('bookings-search').addEventListener('input', renderAdminBookings);
+    document.getElementById('bookings-status-filter').addEventListener('change', renderAdminBookings);
+    document.getElementById('orders-search').addEventListener('input', renderAdminOrders);
+    document.getElementById('orders-status-filter').addEventListener('change', renderAdminOrders);
+
+    // Add group modal
+    document.getElementById('open-add-group-btn').addEventListener('click', () => {
+      document.getElementById('group-course-select').innerHTML = state.courses.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+      openModal('modal-group');
+    });
+    document.getElementById('group-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.groups.push({
+        id: 'g-' + Date.now(),
+        courseId: fd.get('courseId'),
+        label: fd.get('label').trim(),
+        schedule: fd.get('schedule').trim(),
+        startDate: fd.get('startDate'),
+        capacity: Number(fd.get('capacity')) || 8,
+        enrolled: 0
+      });
+      saveState();
+      closeModal('modal-group');
+      e.target.reset();
+      renderAdminGroups();
+      showToast('تمت إضافة المجموعة بنجاح');
+      pushSettingsToServer();
+    });
+
+    // Edit measurements modal
+    document.getElementById('measurements-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const o = state.orders.find(x => x.id === fd.get('orderId'));
+      if (!o) return;
+      o.measurements = {
+        bust: fd.get('bust'),
+        waist: fd.get('waist'),
+        hips: fd.get('hips'),
+        shoulder: fd.get('shoulder'),
+        sleeve: fd.get('sleeve'),
+        length: fd.get('length')
+      };
+      o.estimatedPrice = Number(fd.get('estimatedPrice')) || 0;
+      o.paidAmount = Number(fd.get('paidAmount')) || 0;
+      o.notes = fd.get('notes').trim();
+      saveState();
+      closeModal('modal-measurements');
+      renderAdminOrders();
+      showToast('تم تحديث المقاسات والسعر بنجاح');
+      if (hasEndpoint() && adminKey) {
+        apiPost('updateOrder', { key: adminKey, id: o.id, status: o.status, paidAmount: o.paidAmount, estimatedPrice: o.estimatedPrice, measurements: o.measurements, notes: o.notes })
+          .then(() => { remoteOnline = true; updateSyncBar(); })
+          .catch(err => { remoteOnline = false; updateSyncBar(); showToast('التغيير على الشاشة بس — مش في الشيت: ' + (err.message || ''), 'error'); });
+      }
+    });
+
+    // Add expense
+    document.getElementById('expense-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.expenses.unshift({
+        id: 'ex-' + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        title: fd.get('title').trim(),
+        category: fd.get('category'),
+        amount: Number(fd.get('amount')) || 0
+      });
+      saveState();
+      e.target.reset();
+      renderAdminFinance();
+      showToast('تم تسجيل المصروف بنجاح');
+    });
+
+    // Save settings
+    document.getElementById('settings-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.settings = {
+        brandName: String(fd.get('brandName') || '').trim() || 'أتيليه وأكاديمية خيوط',
+        ownerName: String(fd.get('ownerName') || '').trim(),
+        whatsapp: String(fd.get('whatsapp') || '').trim(),
+        address: String(fd.get('address') || '').trim(),
+        vodafoneCash: String(fd.get('vodafoneCash') || '').trim(),
+        instapay: String(fd.get('instapay') || '').trim()
+      };
+      saveState();
+      updateBrandUI();
+      if (hasEndpoint() && adminKey) {
+        pushSettingsToServer();
+      } else {
+        showToast('اتحفظ على الجهاز ده بس — اربطي جوجل شيت عشان يظهر لكل الزوار', 'error');
+      }
+    });
+
+    // Export JSON
+    document.getElementById('export-data-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'khuyoot_atelier_backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير النسخة الاحتياطية');
+    });
+
+    // Reset demo data
+    document.getElementById('reset-demo-btn').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      updateBrandUI();
+      fillSettingsForm();
+      renderHomeStats();
+      showToast('تمت إعادة ضبط البيانات التجريبية');
+    });
+
+    // ==================== BOOT ====================
+    document.getElementById('admin-login-form').addEventListener('submit', handleAdminLogin);
+    const adminLogoutBtn = document.getElementById('admin-logout-btn');
+    if (adminLogoutBtn) adminLogoutBtn.addEventListener('click', adminLogout);
+
+    function openAdminIfRequested() {
+      const hash = (location.hash || '').replace('#', '').toLowerCase();
+      if (hash === 'admin') {
+        switchView('admin');
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener('hashchange', () => {
+      if (!openAdminIfRequested()) {
+        if (currentView === 'admin' || currentView === 'adminlock') switchView('home');
+      }
+    });
+
+    (async function boot() {
+      updateBrandUI();
+      await loadPublicSettings();
+      updateBrandUI();
+      if (!openAdminIfRequested()) switchView('home');
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
