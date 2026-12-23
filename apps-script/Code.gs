@@ -138,8 +138,77 @@ function withEnrollment_(groups) {
     Object.keys(g).forEach(function (k) { copy[k] = g[k]; });
     copy.enrolled = counts[str_(g.id)] || 0;
     copy.capacity = num_(g.capacity) || 8;
+    copy.closed = copy.enrolled >= copy.capacity;
     return copy;
   });
+}
+
+function parseGroups_() {
+  var map = settingsMap_();
+  try {
+    return map.groups ? JSON.parse(map.groups) : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function publicGroups_() {
+  return withEnrollment_(parseGroups_());
+}
+
+function checkGroupCapacity_(b) {
+  var groups = publicGroups_();
+  var g = null;
+  for (var i = 0; i < groups.length; i++) {
+    if (str_(groups[i].id) === str_(b.groupId)) g = groups[i];
+  }
+  if (!g) return { ok: true };
+  if (Number(g.enrolled) >= Number(g.capacity)) {
+    return { ok: false, error: 'المجموعة دي اكتملت (' + g.enrolled + ' من ' + g.capacity + '). اختاري مجموعة تانية أو كلمينا.' };
+  }
+  return { ok: true };
+}
+
+var MONTHS_AR_ = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function parseIsoDate_(value) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str_(value));
+  if (!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+/* لما مجموعة تكمل: بتتقفل، وبتتفتح مجموعة جديدة بنفس الكورس والمواعيد وبنفس عدد المقاعد،
+   بدايتها بعد 4 أسابيع (28 يوم) من بداية المجموعة اللي كملت. كل مجموعة بتفتح خليفتها مرة واحدة. */
+function ensureNextGroup_(groupId) {
+  groupId = str_(groupId);
+  if (!groupId) return false;
+  var groups = parseGroups_();
+  if (!groups.length) return false;
+  var decorated = withEnrollment_(groups);
+  var src = null;
+  for (var i = 0; i < decorated.length; i++) {
+    if (str_(decorated[i].id) === groupId) src = decorated[i];
+  }
+  if (!src) return false;
+  if (Number(src.enrolled) < Number(src.capacity)) return false;
+  if (src.nextCreated === true || src.nextCreated === 'true') return false;
+  var base = parseIsoDate_(src.startDate) || new Date();
+  var next = new Date(base.getTime() + 28 * 24 * 60 * 60 * 1000);
+  groups.push({
+    id: 'g-' + Utilities.formatDate(new Date(), TZ, 'yyyyMMddHHmmss') + '-' + Math.floor(Math.random() * 900 + 100),
+    courseId: str_(src.courseId),
+    label: 'دفعة جديدة — ' + MONTHS_AR_[next.getMonth()] + ' ' + next.getFullYear(),
+    schedule: str_(src.schedule),
+    startDate: Utilities.formatDate(next, TZ, 'yyyy-MM-dd'),
+    capacity: Number(src.capacity) || 8,
+    enrolled: 0,
+    fromGroup: groupId
+  });
+  for (var j = 0; j < groups.length; j++) {
+    if (str_(groups[j].id) === groupId) groups[j].nextCreated = true;
+  }
+  saveSettingsMap_({ groups: JSON.stringify(groups) });
+  return true;
 }
 
 function publicSettings_() {
@@ -173,6 +242,8 @@ function appendBooking_(b) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
+    var guard = checkGroupCapacity_(b);
+    if (guard.ok === false) return guard;
     var sh = sheet_(SHEET_BOOKINGS, BOOKING_HEADERS);
     var code = nextCode_(sh, 'KH');
     var status = str_(b.paymentMethod) === 'دفع نقدي في الأتيليه' ? 'قيد التأكيد' : ((str_(b.senderWallet) || str_(b.txRef)) ? 'بانتظار مراجعة التحويل' : 'قيد التأكيد');
@@ -193,7 +264,8 @@ function appendBooking_(b) {
       'العربون: ' + num_(b.paidAmount) + ' من ' + num_(b.totalPrice),
       'طريقة الدفع: ' + str_(b.paymentMethod)
     ]);
-    return { code: code, status: status };
+    ensureNextGroup_(str_(b.groupId));
+    return { code: code, status: status, groups: publicGroups_() };
   } finally {
     lock.releaseLock();
   }
@@ -261,7 +333,7 @@ function updateBooking_(payload) {
   if (!row) return { ok: false, error: 'مفيش حجز بالكود ده' };
   if (payload.status !== undefined) sh.getRange(row, 14).setValue(str_(payload.status));
   if (payload.paidAmount !== undefined) sh.getRange(row, 10).setValue(num_(payload.paidAmount));
-  return { ok: true };
+  return { ok: true, groups: publicGroups_() };
 }
 
 function updateOrder_(payload) {
