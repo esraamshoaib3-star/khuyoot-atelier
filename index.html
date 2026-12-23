@@ -11,13 +11,12 @@
   <meta property="og:site_name" content="أتيليه وأكاديمية خيوط" />
   <meta property="og:title" content="أتيليه وأكاديمية خيوط — كورسات خياطة وتفصيل خاص" />
   <meta property="og:description" content="كورسات كاجوال وسواريه، وتفصيل خاص بالمقاس. احجزي مكانك أو اطلبي قطعتك أونلاين." />
-  <meta property="og:image" content="https://esraamshoaib3-star.github.io/khuyoot-atelier/img/hero.jpg" />
+  <meta property="og:image" content="https://esraamshoaib3-star.github.io/khuyoot-atelier/img/og-cover.jpg" />
   <meta property="og:url" content="https://esraamshoaib3-star.github.io/khuyoot-atelier/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23653343'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='34' fill='%23F8F3EA' text-anchor='middle'%3E%D8%AE%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -159,8 +158,9 @@
       <!-- Hero -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
         <div class="relative rounded-3xl overflow-hidden shadow-lg border border-cream-200 bg-plum-900">
-          <img src="img/hero.jpg"
+          <img src="img/hero.webp"
                alt="اتيليه خيوط لتعليم الخياطة والتفصيل"
+               width="1080" height="608" fetchpriority="high" decoding="async"
                class="w-full h-[380px] sm:h-[440px] lg:h-[480px] object-cover object-center opacity-75" />
           <div class="absolute inset-0 bg-gradient-to-l from-plum-900/90 via-plum-900/60 to-transparent"></div>
           <div class="absolute inset-0 flex items-center p-6 sm:p-10 lg:p-14">
@@ -244,7 +244,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="soft-card rounded-3xl overflow-hidden flex flex-col">
-            <img src="img/casual.jpg" alt="كورس الكاجوال" class="w-full h-56 object-cover" />
+            <img src="img/casual.webp" alt="كورس الكاجوال" width="1080" height="810" loading="lazy" decoding="async" class="w-full h-56 object-cover" />
             <div class="p-6 flex-1 flex flex-col">
               <span class="inline-block self-start px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold mb-3">مسار الكاجوال واليومي</span>
               <h3 class="text-xl font-extrabold text-plum-900 mb-2">أساسيات الخياطة والكاجوال</h3>
@@ -258,7 +258,7 @@
           </div>
 
           <div class="soft-card rounded-3xl overflow-hidden flex flex-col">
-            <img src="img/soiree.jpg" alt="كورس السواريه" class="w-full h-56 object-cover" />
+            <img src="img/soiree.webp" alt="كورس السواريه" width="1080" height="810" loading="lazy" decoding="async" class="w-full h-56 object-cover" />
             <div class="p-6 flex-1 flex flex-col">
               <span class="inline-block self-start px-3 py-1 rounded-full bg-amber-50 text-gold-600 text-xs font-bold mb-3">مسار السواريه والكوتور</span>
               <h3 class="text-xl font-extrabold text-plum-900 mb-2">احتراف فساتين السواريه والتشكيل</h3>
@@ -947,9 +947,9 @@
   <script>
     const STORAGE_KEY = 'khuyoot_atelier_v1';
 
-    const IMG_HERO = "img/hero.jpg";
-    const IMG_CASUAL = "img/casual.jpg";
-    const IMG_SOIREE = "img/soiree.jpg";
+    const IMG_HERO = "img/hero.webp";
+    const IMG_CASUAL = "img/casual.webp";
+    const IMG_SOIREE = "img/soiree.webp";
 
     const DEFAULT_STATE = {
       settings: {
@@ -1087,6 +1087,20 @@
     let adminKey = '';
     let remoteOnline = false;
     let syncTimer = null;
+    let chartLibPromise = null;
+
+    function ensureChartLib() {
+      if (window.Chart) return Promise.resolve();
+      if (chartLibPromise) return chartLibPromise;
+      chartLibPromise = new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
+        script.onload = () => resolve();
+        script.onerror = () => resolve();
+        document.head.appendChild(script);
+      });
+      return chartLibPromise;
+    }
 
     function hasEndpoint() {
       return Boolean(CFG.endpoint && CFG.endpoint.length > 20);
@@ -1348,7 +1362,12 @@
 
       if (view === 'home') renderHomeStats();
       if (view === 'courses') renderCourses();
-      if (view === 'admin') { renderAdmin(); updateSyncBar(); refreshAdminFromServer(); }
+      if (view === 'admin') {
+        renderAdmin();
+        updateSyncBar();
+        refreshAdminFromServer();
+        ensureChartLib().then(() => { if (currentView === 'admin') renderAdmin(); });
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1400,7 +1419,7 @@
         return `
           <article class="soft-card rounded-3xl overflow-hidden flex flex-col">
             <div class="relative">
-              <img src="${course.image}" alt="${course.title}" class="w-full h-52 object-cover" />
+              <img src="${course.image}" alt="${course.title}" width="1080" height="810" loading="lazy" decoding="async" class="w-full h-52 object-cover" />
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${badgeClass}">${course.categoryLabel}</span>
               <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-plum-900/80 text-cream-50 backdrop-blur">${course.level}</span>
             </div>
