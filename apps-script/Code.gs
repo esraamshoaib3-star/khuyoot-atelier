@@ -21,7 +21,7 @@ var SHEET_BOOKINGS = 'Bookings';
 var SHEET_ORDERS = 'Orders';
 var SHEET_SETTINGS = 'Settings';
 
-var BOOKING_HEADERS = ['Code', 'CreatedAt', 'Student', 'Phone', 'CourseId', 'CourseTitle', 'GroupId', 'GroupLabel', 'Total', 'Paid', 'Method', 'SenderWallet', 'TxRef', 'Status', 'Notes'];
+var BOOKING_HEADERS = ['Code', 'CreatedAt', 'Student', 'Phone', 'CourseId', 'CourseTitle', 'GroupId', 'GroupLabel', 'Total', 'Paid', 'Remaining', 'Method', 'SenderWallet', 'TxRef', 'Status', 'Receipt', 'Notes'];
 var ORDER_HEADERS = ['Id', 'CreatedAt', 'Client', 'Phone', 'ItemType', 'DueDate', 'Fabric', 'EstimatedPrice', 'Paid', 'Status', 'Bust', 'Waist', 'Hips', 'Shoulder', 'Sleeve', 'Length', 'Notes'];
 
 /* ==================== أدوات ==================== */
@@ -240,37 +240,56 @@ function nextCode_(sh, prefix) {
 
 function appendBooking_(b) {
   var lock = LockService.getScriptLock();
-  lock.waitLock(20000);
+  lock.waitLock(30000);
   try {
     var guard = checkGroupCapacity_(b);
     if (guard.ok === false) return guard;
     var sh = sheet_(SHEET_BOOKINGS, BOOKING_HEADERS);
     var code = nextCode_(sh, 'KH');
-    var status = str_(b.paymentMethod) === 'دفع نقدي في الأتيليه' ? 'قيد التأكيد' : ((str_(b.senderWallet) || str_(b.txRef)) ? 'بانتظار مراجعة التحويل' : 'قيد التأكيد');
+    var total = num_(b.totalPrice);
+    var paid = num_(b.paidAmount);
+    var remaining = Math.max(0, total - paid);
+    var method = str_(b.paymentMethod);
+    var receiptUrl = '';
+    var receiptError = '';
+    if (b.receipt && b.receipt.data) {
+      try {
+        receiptUrl = saveReceipt_(b.receipt, code);
+      } catch (err) {
+        receiptError = String(err && err.message ? err.message : err);
+      }
+    }
+    var status;
+    if (method === 'دفع نقدي في الأتيليه') status = 'قيد التأكيد';
+    else if (receiptUrl || str_(b.senderWallet) || str_(b.txRef)) status = 'بانتظار مراجعة التحويل';
+    else status = 'بانتظار الإيصال';
+
     var row = [
       code, nowIso_(), str_(b.studentName), str_(b.phone), str_(b.courseId), str_(b.courseTitle),
-      str_(b.groupId), str_(b.groupLabel), num_(b.totalPrice), num_(b.paidAmount), str_(b.paymentMethod),
-      str_(b.senderWallet), str_(b.txRef), status, str_(b.notes)
+      str_(b.groupId), str_(b.groupLabel), total, paid, remaining, method,
+      str_(b.senderWallet), str_(b.txRef), status, receiptUrl, str_(b.notes)
     ];
     sh.appendRow(row);
     var rowIndex = sh.getLastRow();
-    sh.getRange(rowIndex, 4).setNumberFormat('@').setValue(str_(b.phone));
-    sh.getRange(rowIndex, 13).setNumberFormat('@').setValue(str_(b.txRef));
+    var phoneCol = col_(sh, 'Phone');
+    if (phoneCol) sh.getRange(rowIndex, phoneCol).setNumberFormat('@').setValue(str_(b.phone));
+    var txCol = col_(sh, 'TxRef');
+    if (txCol) sh.getRange(rowIndex, txCol).setNumberFormat('@').setValue(str_(b.txRef));
     notify_('حجز كورس جديد — ' + code, [
       'الاسم: ' + str_(b.studentName),
       'الموبايل: ' + str_(b.phone),
       'الكورس: ' + str_(b.courseTitle),
       'المجموعة: ' + str_(b.groupLabel),
-      'العربون: ' + num_(b.paidAmount) + ' من ' + num_(b.totalPrice),
-      'طريقة الدفع: ' + str_(b.paymentMethod)
+      'العربون: ' + paid + ' من ' + total + ' (فاضل ' + remaining + ')',
+      'طريقة الدفع: ' + method,
+      'الإيصال: ' + (receiptUrl || 'مفيش')
     ]);
     ensureNextGroup_(str_(b.groupId));
-    return { code: code, status: status, groups: publicGroups_() };
+    return { code: code, status: status, remaining: remaining, receiptUrl: receiptUrl, receiptError: receiptError, groups: publicGroups_() };
   } finally {
     lock.releaseLock();
   }
 }
-
 function appendOrder_(o) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -298,15 +317,18 @@ function appendOrder_(o) {
 
 function listBookings_() {
   return rows_(sheet_(SHEET_BOOKINGS, BOOKING_HEADERS)).map(function (r) {
+    var total = num_(r.Total);
+    var paid = num_(r.Paid);
+    var remaining = (r.Remaining === '' || r.Remaining === null || r.Remaining === undefined) ? Math.max(0, total - paid) : num_(r.Remaining);
     return {
       code: str_(r.Code), createdAt: str_(r.CreatedAt), studentName: str_(r.Student), phone: str_(r.Phone),
       courseId: str_(r.CourseId), courseTitle: str_(r.CourseTitle), groupId: str_(r.GroupId), groupLabel: str_(r.GroupLabel),
-      totalPrice: num_(r.Total), paidAmount: num_(r.Paid), paymentMethod: str_(r.Method),
-      senderWallet: str_(r.SenderWallet), txRef: str_(r.TxRef), status: str_(r.Status), notes: str_(r.Notes)
+      totalPrice: total, paidAmount: paid, remaining: remaining, paymentMethod: str_(r.Method),
+      senderWallet: str_(r.SenderWallet), txRef: str_(r.TxRef), status: str_(r.Status),
+      receiptUrl: str_(r.Receipt), notes: str_(r.Notes)
     };
   }).reverse();
 }
-
 function listOrders_() {
   return rows_(sheet_(SHEET_ORDERS, ORDER_HEADERS)).map(function (r) {
     return {
@@ -331,11 +353,21 @@ function updateBooking_(payload) {
   var sh = sheet_(SHEET_BOOKINGS, BOOKING_HEADERS);
   var row = findRow_(sh, 1, payload.code);
   if (!row) return { ok: false, error: 'مفيش حجز بالكود ده' };
-  if (payload.status !== undefined) sh.getRange(row, 14).setValue(str_(payload.status));
-  if (payload.paidAmount !== undefined) sh.getRange(row, 10).setValue(num_(payload.paidAmount));
-  return { ok: true, groups: publicGroups_() };
+  var statusCol = col_(sh, 'Status');
+  var paidCol = col_(sh, 'Paid');
+  var totalCol = col_(sh, 'Total');
+  var remCol = col_(sh, 'Remaining');
+  var total = totalCol ? num_(sh.getRange(row, totalCol).getValue()) : 0;
+  var paid = paidCol ? num_(sh.getRange(row, paidCol).getValue()) : 0;
+  if (payload.status !== undefined && statusCol) sh.getRange(row, statusCol).setValue(str_(payload.status));
+  if (payload.paidAmount !== undefined && paidCol) {
+    paid = num_(payload.paidAmount);
+    sh.getRange(row, paidCol).setValue(paid);
+  }
+  var remaining = Math.max(0, total - paid);
+  if (remCol) sh.getRange(row, remCol).setValue(remaining);
+  return { ok: true, remaining: remaining, groups: publicGroups_() };
 }
-
 function updateOrder_(payload) {
   var sh = sheet_(SHEET_ORDERS, ORDER_HEADERS);
   var row = findRow_(sh, 1, payload.id);
@@ -364,6 +396,124 @@ function track_(q) {
   return { ok: true, bookings: bookings, orders: orders };
 }
 
+function col_(sh, name) {
+  var width = Math.max(sh.getLastColumn(), 1);
+  var headers = sh.getRange(1, 1, 1, width).getValues()[0];
+  for (var i = 0; i < headers.length; i++) {
+    if (str_(headers[i]) === name) return i + 1;
+  }
+  return 0;
+}
+
+/* ==================== إيصالات التحويل ==================== */
+
+var RECEIPT_FOLDER = 'خيوط — الإيصالات';
+var MAX_RECEIPT_BYTES = 5 * 1024 * 1024;
+
+function saveReceipt_(receipt, code) {
+  if (!receipt || !receipt.data) return '';
+  var mime = str_(receipt.mime).toLowerCase();
+  if (mime !== 'image/jpeg' && mime !== 'image/jpg' && mime !== 'image/png') {
+    throw new Error('الإيصال لازم يكون صورة JPG أو PNG');
+  }
+  var bytes = Utilities.base64Decode(receipt.data);
+  if (bytes.length > MAX_RECEIPT_BYTES) {
+    throw new Error('حجم الإيصال أكبر من 5 ميجا');
+  }
+  var folders = DriveApp.getFoldersByName(RECEIPT_FOLDER);
+  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(RECEIPT_FOLDER);
+  var ext = mime.indexOf('png') !== -1 ? '.png' : '.jpg';
+  var file = folder.createFile(Utilities.newBlob(bytes, mime, code + ext));
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (err) {}
+  return file.getUrl();
+}
+
+/* ==================== تذكير حصص بكرة ==================== */
+
+var DAY_NAMES_AR_ = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+function tomorrowDate_() {
+  var d = new Date();
+  d.setDate(d.getDate() + 1);
+  return d;
+}
+
+function groupMeetsOn_(group, dateObj) {
+  var schedule = str_(group.schedule);
+  var dow = Number(Utilities.formatDate(dateObj, TZ, 'u')) % 7;
+  var dayName = DAY_NAMES_AR_[dow];
+  if (!dayName) return false;
+  return schedule.indexOf(dayName) !== -1;
+}
+
+function waLink_(phone) {
+  var digits = str_(phone).replace(/[^0-9]/g, '');
+  if (!digits) return '';
+  if (digits.indexOf('20') === 0) return 'https://wa.me/' + digits;
+  if (digits.charAt(0) === '0') return 'https://wa.me/2' + digits;
+  return 'https://wa.me/20' + digits;
+}
+
+function tomorrowSessions_() {
+  var when = tomorrowDate_();
+  var groups = publicGroups_();
+  var bookings = listBookings_();
+  var out = [];
+  groups.forEach(function (g) {
+    if (!groupMeetsOn_(g, when)) return;
+    var students = bookings.filter(function (b) {
+      return str_(b.groupId) === str_(g.id) && str_(b.status) !== 'ملغي';
+    });
+    if (!students.length) return;
+    out.push({
+      groupId: str_(g.id),
+      label: str_(g.label),
+      schedule: str_(g.schedule),
+      startDate: str_(g.startDate),
+      students: students.map(function (b) {
+        return { name: str_(b.studentName), phone: str_(b.phone), wa: waLink_(b.phone), remaining: num_(b.remaining) };
+      })
+    });
+  });
+  return out;
+}
+
+function dailyReminder_() {
+  var sessions = tomorrowSessions_();
+  var to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+  if (!to) return;
+  var lines = [];
+  lines.push('حصص بكرة — ' + Utilities.formatDate(tomorrowDate_(), TZ, 'yyyy-MM-dd'));
+  lines.push('');
+  if (!sessions.length) {
+    lines.push('مفيش حصص متسجلة بكرة.');
+  } else {
+    sessions.forEach(function (s) {
+      lines.push('• ' + s.label + ' — ' + s.schedule + ' (عدد الطالبات: ' + s.students.length + ')');
+      s.students.forEach(function (st) {
+        lines.push('   - ' + st.name + ' — ' + st.phone + ' — ' + st.wa + (st.remaining > 0 ? ' — فاضل ' + st.remaining + ' ج' : ''));
+      });
+      lines.push('');
+    });
+  }
+  MailApp.sendEmail(to, 'خيوط — حصص بكرة (' + sessions.length + ' مجموعة)', lines.join('\n'));
+}
+
+function ensureDailyTrigger_() {
+  try {
+    var triggers = ScriptApp.getProjectTriggers();
+    for (var i = 0; i < triggers.length; i++) {
+      if (triggers[i].getHandlerFunction() === 'dailyReminder_') return false;
+    }
+    ScriptApp.newTrigger('dailyReminder_').timeBased().atHour(18).nearMinute(0).everyDays(1).inTimezone(TZ).create();
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
 /* ==================== نقاط الدخول ==================== */
 
 function doGet(e) {
@@ -372,6 +522,7 @@ function doGet(e) {
     var action = p.action || 'ping';
     if (action === 'ping') {
       var ss = ss_();
+      ensureDailyTrigger_();
       sheet_(SHEET_BOOKINGS, BOOKING_HEADERS);
       sheet_(SHEET_ORDERS, ORDER_HEADERS);
       sheet_(SHEET_SETTINGS, ['Key', 'Value']);
@@ -400,7 +551,9 @@ function doPost(e) {
     var action = str_(body.action);
 
     if (action === 'booking') {
-      return json_({ ok: true, booking: appendBooking_(body.booking || {}) });
+      var bookingResult = appendBooking_(body.booking || {});
+      if (bookingResult && bookingResult.ok === false) return json_(bookingResult);
+      return json_({ ok: true, booking: bookingResult });
     }
     if (action === 'order') {
       return json_({ ok: true, order: appendOrder_(body.order || {}) });
