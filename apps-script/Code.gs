@@ -222,6 +222,11 @@ function publicSettings_() {
     if (map.groups) groups = JSON.parse(map.groups);
   } catch (err) { groups = []; }
   out.groups = withEnrollment_(groups);
+  try {
+    out.courses = map.courses ? JSON.parse(map.courses) : [];
+  } catch (err) {
+    out.courses = [];
+  }
   return out;
 }
 
@@ -359,6 +364,12 @@ function updateBooking_(payload) {
   var remCol = col_(sh, 'Remaining');
   var total = totalCol ? num_(sh.getRange(row, totalCol).getValue()) : 0;
   var paid = paidCol ? num_(sh.getRange(row, paidCol).getValue()) : 0;
+  var nameCol = col_(sh, 'Student');
+  var phoneCol = col_(sh, 'Phone');
+  var notesCol = col_(sh, 'Notes');
+  if (payload.studentName !== undefined && nameCol) sh.getRange(row, nameCol).setValue(str_(payload.studentName));
+  if (payload.phone !== undefined && phoneCol) sh.getRange(row, phoneCol).setNumberFormat('@').setValue(str_(payload.phone));
+  if (payload.notes !== undefined && notesCol) sh.getRange(row, notesCol).setValue(str_(payload.notes));
   if (payload.status !== undefined && statusCol) sh.getRange(row, statusCol).setValue(str_(payload.status));
   if (payload.paidAmount !== undefined && paidCol) {
     paid = num_(payload.paidAmount);
@@ -559,7 +570,7 @@ function doPost(e) {
       return json_({ ok: true, order: appendOrder_(body.order || {}) });
     }
 
-    if (action === 'admin' || action === 'saveSettings' || action === 'updateBooking' || action === 'updateOrder') {
+    if (action === 'admin' || action === 'saveSettings' || action === 'updateBooking' || action === 'updateOrder' || action === 'deleteBooking' || action === 'deleteOrder') {
       if (!keyOk_(body.key)) return json_({ ok: false, error: 'كلمة السر غلط' });
     }
 
@@ -573,12 +584,27 @@ function doPost(e) {
         if (s[k] !== undefined) updates[k] = str_(s[k]);
       });
       if (body.groups) updates.groups = JSON.stringify(body.groups);
+      if (body.courses) updates.courses = JSON.stringify(body.courses);
       saveSettingsMap_(updates);
       return json_({ ok: true, settings: publicSettings_() });
     }
     if (action === 'updateBooking') {
       var r1 = updateBooking_(body);
       return json_(r1);
+    }
+    if (action === 'deleteBooking') {
+      var dsh = sheet_(SHEET_BOOKINGS, BOOKING_HEADERS);
+      var drow = findRow_(dsh, 1, body.code);
+      if (!drow) return json_({ ok: false, error: 'مفيش حجز بالكود ده' });
+      dsh.deleteRow(drow);
+      return json_({ ok: true, groups: publicGroups_() });
+    }
+    if (action === 'deleteOrder') {
+      var osh = sheet_(SHEET_ORDERS, ORDER_HEADERS);
+      var orow = findRow_(osh, 1, body.id);
+      if (!orow) return json_({ ok: false, error: 'مفيش طلب بالكود ده' });
+      osh.deleteRow(orow);
+      return json_({ ok: true });
     }
     if (action === 'updateOrder') {
       var r2 = updateOrder_(body);
